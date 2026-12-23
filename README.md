@@ -1,27 +1,51 @@
 # Hub · jaguridi.cl
 
-Landing estática que centraliza mis proyectos y experimentos. Una sola página
-(`index.html`) sin dependencias ni build: HTML + CSS y SVG inline. Estilo oscuro
-elegante, responsiva y accesible.
+Inventario de mis experimentos con IA: juegos, sitios y aplicaciones. Cada ficha
+muestra lo último que hice, su historial y con qué modelo. Es una página estática,
+sin dependencias ni compilación.
 
-🔗 **En producción:** https://hub.jaguridi.cl
+**En producción:** https://hub.jaguridi.cl
 
 ## Estructura
 
 ```
-.
-├── index.html    # toda la página (estilos e íconos incluidos)
-├── favicon.svg
-├── CNAME         # hub.jaguridi.cl  (dominio personalizado de GitHub Pages)
-├── .nojekyll     # GitHub Pages sirve el HTML tal cual, sin Jekyll
-└── README.md
+index.html        la página
+experimentos.js   los datos: es lo único que hay que editar para actualizar
+kardex.js         arma las fichas a partir de los datos
+estilo.css
+favicon.svg
+CNAME             hub.jaguridi.cl (dominio de GitHub Pages)
+.nojekyll
 ```
 
-## Editar proyectos
+## Actualizar una ficha
 
-Cada proyecto es un `<li>` dentro de `<ul class="grid">` en `index.html`.
-Para agregar uno, copia un bloque de tarjeta (`<a class="card" href="…">…</a>`)
-y cambia el `href`, el ícono SVG, el `<h2>` y el `<p>`.
+En `experimentos.js`, busca la ficha y agrega el movimiento nuevo **arriba** en `historial`:
+
+```js
+["2027-01-15", "Qué hice, en una o dos frases.", "Claude Opus 5.6"],
+```
+
+El primero de la lista es «lo último». Si no sabes el modelo, pon `null` y la ficha dirá
+que no hay registro. Después:
+
+1. En `meses`, agrega la letra de la familia: `C` Claude, `O` GPT, `G` Gemini, `x` sin registro.
+2. Cambia `actualizado` al principio del archivo. La escala muestra los doce meses que terminan ahí.
+
+`estado` puede ser `linea`, `restringido`, `local`, `terminado` o `caido`. Solo las fichas con
+`url` tienen botón y aparecen en «Se pueden visitar». Cada ficha tiene enlace directo:
+`hub.jaguridi.cl/#voidcaster`.
+
+**El repo y la página son públicos.** No anotes aquí nombres de familiares, datos de
+terceros ni trabajos sin publicar.
+
+## De dónde salen las fechas y los modelos
+
+- Claude Code: `~/.claude/projects/**/*.jsonl`, campo `model` de cada respuesta.
+- Codex: `~/.codex/sessions/**/*.jsonl` (los antiguos en `.zst`), eventos `turn_context`.
+  La tabla `threads` de `state_5.sqlite` solo guarda el último modelo de cada hilo.
+- Antigravity: `~/.gemini/antigravity/conversations/`.
+- Commits de cada repo, línea `Co-Authored-By`.
 
 ## Despliegue (GitHub Pages + Cloudflare DNS)
 
@@ -50,7 +74,7 @@ Mismo patrón que `dobleclick.jaguridi.cl`.
 
 ## Desarrollo local
 
-Basta con abrir `index.html` en el navegador, o servirlo:
+Basta con abrir `index.html` con doble clic, o servirlo:
 
 ```bash
 python -m http.server 8000   # luego abrir http://localhost:8000

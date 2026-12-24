@@ -5,7 +5,7 @@
    meses:   C = Claude, O = GPT (OpenAI), G = Gemini, x = sin registro del modelo
    historial: [fecha, qué hice, modelo]   (el primero es "lo último")            */
 window.INVENTARIO = {
-  actualizado: "2026-12-23",
+  actualizado: "2026-12-24",
   grupos: [
     { id: "juegos", nombre: "Juegos" },
     { id: "sitios", nombre: "Sitios" },
@@ -19,6 +19,7 @@ window.INVENTARIO = {
       estado: "linea", url: "https://voidcaster.j-guridi-b.workers.dev/", accion: "Jugar",
       meses: { "2026-09": "COG", "2026-11": "G", "2026-12": "C" },
       historial: [
+        ["2026-12-24", "Versión 3.3. Se adapta a teléfono, tableta y computador: las cartas ya no se tapan y todos los textos se leen enteros. La revisé en 65 pantallas y 24 tamaños de ventana.", "Claude Opus 5.6"],
         ["2026-12-23", "Versión 3.2. Empieza con un prólogo de tres etapas que enseña a jugar como parte de la historia. Con ella quedó en línea todo lo hecho desde la 2.0.", "Claude Opus 5.6"],
         ["2026-12-23", "Versión 3.1, de equilibrio. Probé 20 mazos con jugadores simulados: todos pueden ganar y cada nivel de dificultad cuesta más que el anterior.", "Claude Opus 5.6"],
         ["2026-12-21", "Versión 3.0. Combate pintado a pantalla completa, nueve eventos, tres jefes y música generada en el navegador. El arte lo hice en mi computador con Z‑Image‑Turbo.", "Claude Opus 5.6"],

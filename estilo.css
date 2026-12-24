@@ -262,6 +262,15 @@ h1 { font-size: clamp(2.3rem, 12vw, 5.5rem); }
   }
 }
 
+/* Entre 1000 y 1240 px los filtros ocupan dos líneas: la ficha empieza más abajo. */
+@media (min-width: 1000px) and (max-width: 1239.98px) and (min-height: 620px) {
+  #detalle { top: 6.5rem; }
+  .barra { padding-top: 0.25rem; }
+  .esfera { width: min(100%, 100dvh - 21.5rem); }
+  .fila { font-size: min(0.875rem, var(--fila) * 0.75); }
+  #recientes a { grid-template-columns: 5.5rem 9.5rem minmax(0, 1fr); }
+}
+
 @media (min-width: 1500px) and (min-height: 900px) {
   :root { --indice: clamp(40rem, 38vw, 48rem); }
   .fila { font-size: 1.125rem; }

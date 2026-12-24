@@ -235,6 +235,7 @@ window.INVENTARIO = {
       estado: "linea",
       meses: { "2026-06": "C", "2026-12": "C" },
       historial: [
+        ["2026-12-24", "Rediseño cibernético. Cada experimento es un disco de memoria, y el bloque se gira para recorrer los meses.", "Claude Opus 5.6"],
         ["2026-12-23", "El hub pasó de seis tarjetas a un kárdex con historial y modelos.", "Claude Opus 5.6"],
         ["2026-06-24", "Sexta tarjeta, para el Taller de Mundos.", "Claude Opus 4.8"],
         ["2026-06-17", "Primera versión, con cinco enlaces.", "Claude Opus 4.8"]

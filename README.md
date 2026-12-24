@@ -4,6 +4,11 @@ Inventario de mis experimentos con IA: juegos, sitios y aplicaciones. Cada ficha
 muestra lo último que hice, su historial y con qué modelo. Es una página estática,
 sin dependencias ni compilación.
 
+Cada experimento es un disco de memoria con doce sectores, uno por mes, y tres pistas:
+Claude afuera, GPT al medio y Gemini adentro. Arrastrar el bloque hacia los lados cambia
+el mes que queda al frente. Al elegir un disco, sale del bloque y se convierte en la
+esfera de su ficha.
+
 **En producción:** https://hub.jaguridi.cl
 
 ## Estructura
@@ -11,7 +16,8 @@ sin dependencias ni compilación.
 ```
 index.html        la página
 experimentos.js   los datos: es lo único que hay que editar para actualizar
-kardex.js         arma las fichas a partir de los datos
+inventario.js     arma la lista, los filtros y las fichas; mueve los discos
+discos.js         dibuja los discos con WebGL2 (sin WebGL, la lista y las fichas siguen completas)
 estilo.css
 favicon.svg
 CNAME             hub.jaguridi.cl (dominio de GitHub Pages)

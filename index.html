@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inventario de experimentos de José Guridi</title>
   <meta name="description" content="Juegos, sitios y aplicaciones que José Guridi ha construido con IA: lo último que hizo en cada uno, su historial y los modelos que usó.">
-  <meta name="theme-color" content="#48605a">
+  <meta name="theme-color" content="#06222b">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="canonical" href="https://hub.jaguridi.cl/">
   <meta property="og:title" content="Inventario de experimentos de José Guridi">
@@ -14,53 +14,56 @@
   <meta property="og:url" content="https://hub.jaguridi.cl/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@0..100,400..900&family=Saira:wdth,wght@75..125,400..700&display=swap">
   <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-  <header class="cabecera">
-    <h1>Inventario de experimentos</h1>
-    <p id="intro">Juegos, sitios y aplicaciones que he construido con IA. Abre una ficha para ver lo último que hice, su historial y con qué modelo.</p>
-  </header>
+  <div id="pagina">
+    <header id="inicio">
+      <h1>Inventario de experimentos</h1>
+      <p id="intro">Juegos, sitios y aplicaciones que he construido con IA. Elige un disco para ver lo último que hice, su historial y con qué modelo. Gira el bloque para recorrer los meses.</p>
+      <noscript>
+        <p>El inventario necesita JavaScript. Mientras tanto, estos son los que están en línea:
+          <a href="https://voidcaster.j-guridi-b.workers.dev/">Voidcaster</a>,
+          <a href="https://pmrpg.jaguridi.cl/">La Última Aurora</a>,
+          <a href="https://juegopreludiocdm.jaguridi.cl/">Preludio</a>,
+          <a href="https://dobleclick.jaguridi.cl/">Doble Click</a>,
+          <a href="https://corazondelamusica.jaguridi.cl/">El corazón de la música</a>,
+          <a href="https://ocio.jaguridi.cl/">Lo que leo, veo y juego</a>,
+          <a href="https://www.jaguridi.cl/">Página académica</a>,
+          <a href="https://www.jaguridi.cl/participation-atlas/">Participation Atlas</a> y
+          <a href="https://fitness.jaguridi.cl/">FitFamily</a>.</p>
+      </noscript>
+    </header>
 
-  <main>
-    <div class="controles">
-      <div class="filtro" role="group" aria-label="Qué fichas mostrar">
-        <button type="button" data-filtro="todas" aria-pressed="true">Todas</button>
-        <button type="button" data-filtro="visitables" aria-pressed="false">Se pueden visitar</button>
+    <div id="filtros" role="group" aria-label="Qué experimentos mostrar"></div>
+
+    <nav id="indice" aria-label="Experimentos">
+      <canvas id="lienzo" aria-hidden="true"></canvas>
+      <div id="bloque" aria-hidden="true"></div>
+      <div id="lista"></div>
+      <div id="mes">
+        <button type="button" id="mes-antes" aria-label="Mes anterior"></button>
+        <p aria-live="polite"><strong id="mes-nombre"></strong><span id="mes-cuenta"></span></p>
+        <button type="button" id="mes-despues" aria-label="Mes siguiente"></button>
       </div>
-      <div class="leyenda">
-        <p>Las pestañas marcan los meses en que trabajé en cada uno:</p>
-        <ul>
-          <li><i class="muestra C"></i>Claude</li>
-          <li><i class="muestra O"></i>GPT</li>
-          <li><i class="muestra G"></i>Gemini</li>
-          <li><i class="muestra x"></i>Sin registro</li>
-        </ul>
-      </div>
-    </div>
-    <div id="gavetas"></div>
-    <noscript>
-      <p>El fichero necesita JavaScript. Mientras tanto, estos son los que están en línea:
-        <a href="https://voidcaster.j-guridi-b.workers.dev/">Voidcaster</a>,
-        <a href="https://pmrpg.jaguridi.cl/">La Última Aurora</a>,
-        <a href="https://juegopreludiocdm.jaguridi.cl/">Preludio</a>,
-        <a href="https://dobleclick.jaguridi.cl/">Doble Click</a>,
-        <a href="https://corazondelamusica.jaguridi.cl/">El corazón de la música</a>,
-        <a href="https://ocio.jaguridi.cl/">Lo que leo, veo y juego</a>,
-        <a href="https://www.jaguridi.cl/">Página académica</a>,
-        <a href="https://www.jaguridi.cl/participation-atlas/">Participation Atlas</a> y
-        <a href="https://fitness.jaguridi.cl/">FitFamily</a>.</p>
-    </noscript>
-  </main>
+    </nav>
 
-  <footer class="pie">
-    <p>Las fechas y los modelos salen de los registros de Claude Code, Codex y Antigravity en mi computador, y de los commits de cada repositorio. Si no quedó registro, la ficha lo dice.</p>
-    <p><span id="actualizado"></span> <a href="https://www.jaguridi.cl/">jaguridi.cl</a> <a href="mailto:j.guridi.b@gmail.com">j.guridi.b@gmail.com</a></p>
-  </footer>
+    <section id="recientes" aria-labelledby="t-recientes">
+      <h2 id="t-recientes">Lo más reciente</h2>
+      <ol></ol>
+    </section>
 
-  <div id="globo" role="status" hidden></div>
+    <footer id="pie">
+      <p>Las fechas y los modelos salen de los registros de Claude Code, Codex y Antigravity en mi computador, y de los commits de cada repositorio.</p>
+      <p><span id="actualizado"></span> <a href="https://www.jaguridi.cl/">jaguridi.cl</a> <a href="mailto:j.guridi.b@gmail.com">j.guridi.b@gmail.com</a></p>
+    </footer>
+  </div>
+
+  <article id="detalle" aria-labelledby="d-nombre" hidden></article>
+
   <script src="experimentos.js"></script>
-  <script src="kardex.js"></script>
+  <script src="discos.js"></script>
+  <script src="inventario.js"></script>
 </body>
 </html>

@@ -17,9 +17,9 @@ window.INVENTARIO = {
       id: "voidcaster", grupo: "juegos", nombre: "Voidcaster",
       que: "Juego de cartas y horror cósmico, inspirado en Dawncaster",
       estado: "linea", url: "https://voidcaster.j-guridi-b.workers.dev/", accion: "Jugar",
-      nota: "La versión en línea es la de septiembre. Las versiones 2.0 a 3.1 siguen en mi computador.",
       meses: { "2026-09": "COG", "2026-11": "G", "2026-12": "C" },
       historial: [
+        ["2026-12-23", "Versión 3.2. Empieza con un prólogo de tres etapas que enseña a jugar como parte de la historia. Con ella quedó en línea todo lo hecho desde la 2.0.", "Claude Opus 5.6"],
         ["2026-12-23", "Versión 3.1, de equilibrio. Probé 20 mazos con jugadores simulados: todos pueden ganar y cada nivel de dificultad cuesta más que el anterior.", "Claude Opus 5.6"],
         ["2026-12-21", "Versión 3.0. Combate pintado a pantalla completa, nueve eventos, tres jefes y música generada en el navegador. El arte lo hice en mi computador con Z‑Image‑Turbo.", "Claude Opus 5.6"],
         ["2026-11-23", "Versión 2.2. Ilustraciones propias por carta, retratos, sonido ambiental y juego con teclado.", "Gemini 4 Neon"],

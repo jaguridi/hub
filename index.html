@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inventario de experimentos de José Guridi</title>
-  <meta name="description" content="Juegos, sitios y aplicaciones que José Guridi ha construido con IA: lo último que hizo en cada uno, su historial y los modelos que usó.">
+  <meta name="description" content="Juegos, sitios y aplicaciones que José Guridi ha construido con IA: lo último que hizo en cada uno, su historial y los modelos que usó. Y su investigación, con piezas cortas para probar sus papers.">
   <meta name="theme-color" content="#06222b">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="canonical" href="https://hub.jaguridi.cl/">
@@ -46,12 +46,15 @@
           <a href="https://www.jaguridi.cl/">Página académica</a>,
           <a href="https://www.jaguridi.cl/participation-atlas/">Participation Atlas</a> y
           <a href="https://fitness.jaguridi.cl/">FitFamily</a>.</p>
+        <p>También está mi investigación, con piezas cortas para casi todos los papers. Las piezas necesitan JavaScript; los textos están en <a href="papers/fake-perfects.html">cada página</a>.</p>
       </noscript>
     </header>
 
-    <div id="filtros" role="group" aria-label="Qué experimentos mostrar"></div>
+    <div id="filtros">
+      <div id="vistas" role="group" aria-label="Qué colección mostrar"></div>
+    </div>
 
-    <nav id="indice" aria-label="Experimentos">
+    <nav id="indice" aria-label="Inventario">
       <canvas id="lienzo" aria-hidden="true"></canvas>
       <div id="bloque" aria-hidden="true"></div>
       <div id="lista"></div>
@@ -83,6 +86,7 @@
   <article id="detalle" aria-labelledby="d-nombre" hidden></article>
 
   <script src="experimentos.js"></script>
+  <script src="investigacion.js"></script>
   <script src="discos.js"></script>
   <script src="inventario.js"></script>
 </body>

@@ -1,5 +1,5 @@
 /* Dibuja discos de memoria con WebGL2, sin dependencias. Cada disco tiene doce sectores
-   (meses) y tres pistas: la de afuera es Claude, la del medio GPT y la de adentro Gemini.
+   (meses o años) y tres pistas, cada una con el color que le da su colección en `paleta`.
    Todo se calcula en el sombreador, así que se ve nítido a cualquier tamaño. */
 window.crearDiscos = function (lienzo) {
   "use strict";
@@ -25,12 +25,13 @@ window.crearDiscos = function (lienzo) {
     "in vec2 v;",
     "uniform float r, k, grosor, rot, alfa, relleno, foco, luz, esfera, frente;",
     "uniform float m[12];",
+    "uniform vec3 paleta[3];",
     "out vec4 sale;",
     "const float PI = 3.14159265;",
     "const float SECTOR = PI / 6.;",
     "const vec3 HIELO = vec3(.80, .96, .96);",
     "vec3 familia(int j) {",
-    "  return j == 0 ? vec3(.941, .455, .227) : j == 1 ? vec3(.090, .663, .549) : vec3(.545, .490, 1.);",
+    "  return j == 0 ? paleta[0] : j == 1 ? paleta[1] : paleta[2];",
     "}",
     // ¿Está encendida la familia j en este mes? El bit 8 es «sin registro».
     "float bit(float mes, int j) { return mod(floor(mes / float(1 << j)), 2.); }",
@@ -134,7 +135,7 @@ window.crearDiscos = function (lienzo) {
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     loc = {};
-    ["pantalla", "centro", "r", "k", "grosor", "rot", "alfa", "relleno", "foco", "luz", "esfera", "frente", "m"].forEach(function (n) {
+    ["pantalla", "centro", "r", "k", "grosor", "rot", "alfa", "relleno", "foco", "luz", "esfera", "frente", "m", "paleta"].forEach(function (n) {
       loc[n] = gl.getUniformLocation(prog, n);
     });
   }
@@ -170,6 +171,7 @@ window.crearDiscos = function (lienzo) {
       gl.uniform1f(loc.esfera, d.esfera);
       gl.uniform1f(loc.frente, d.frente);
       gl.uniform1fv(loc.m, d.meses);
+      gl.uniform3fv(loc.paleta, d.paleta);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
   };

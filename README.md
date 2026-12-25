@@ -9,6 +9,10 @@ Claude afuera, GPT al medio y Gemini adentro. Al girar el bloque (arrastrando, c
 con ← → o con los botones) cambia el mes que queda al frente, y al lado se lee qué hice en él. Al elegir un disco, sale del bloque y se convierte en la
 esfera de su ficha.
 
+La segunda colección, «Investigación», usa el mismo instrumento con mis publicaciones: cada sector es un
+año y cada pista dice cómo salió (revista o congreso, preprint, informe o capítulo). Casi todos los papers tienen una
+pieza corta para descubrir su hallazgo sin leerlo.
+
 **En producción:** https://hub.jaguridi.cl
 
 ## Estructura
@@ -16,6 +20,8 @@ esfera de su ficha.
 ```
 index.html        la página
 experimentos.js   los datos: es lo único que hay que editar para actualizar
+investigacion.js  los datos de mis publicaciones
+papers/           una pieza por paper: <id>.html (generada) y <id>.js; textos.js, kit.js y kit.css son comunes
 inventario.js     arma la lista, los filtros y las fichas; mueve los discos
 discos.js         dibuja los discos con WebGL2 (sin WebGL, la lista y las fichas siguen completas)
 estilo.css
@@ -50,6 +56,14 @@ ficha. Antes de subirla, revisa que no muestre nombres ni datos privados: por es
 
 **El repo y la página son públicos.** No anotes aquí nombres de familiares, datos de
 terceros ni trabajos sin publicar.
+
+## Agregar un paper
+
+1. Copia una ficha en `investigacion.js`. Sin el campo `pieza`, la ficha no ofrece probarla.
+2. Escribe sus textos en `papers/textos.js` y su mecánica en `papers/<id>.js`.
+3. Corre `node papers/generar.js`, que escribe las páginas. Hay que repetirlo cada vez que cambien los textos.
+
+Enlaces directos: `hub.jaguridi.cl/#investigacion` y `hub.jaguridi.cl/papers/<id>.html`.
 
 ## De dónde salen las fechas y los modelos
 

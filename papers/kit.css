@@ -1,0 +1,133 @@
+/* Base común de las piezas. Hielo sobre petróleo; el color siempre quiere decir algo. */
+:root {
+  --fondo: #06222b; --hondo: #041a21; --linea: #1c4650; --tenue: #93b9be; --hielo: #e2f5f4;
+  --oro: #f4c64a; --azul: #64bbff; --rosa: #fb7aa0; --verde: #4fd6a8;
+  color-scheme: dark;
+  /* Todo comparte el ancho de la escena, que se ajusta para caber entera en la pantalla. */
+  --aire: 17.5rem; --razon: 1.73;
+  --ancho: min(72rem, max(20rem, (100svh - var(--aire)) * var(--razon)) + 2.5rem);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--fondo); }
+body { margin: 0; color: var(--hielo); font: 400 1.0625rem/1.55 "Saira", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--hielo); outline-offset: 3px; border-radius: 4px; }
+.R { --acento: var(--oro); } .P { --acento: var(--azul); } .I { --acento: var(--rosa); }
+
+#barra { display: flex; justify-content: space-between; align-items: center; gap: 1rem; max-width: var(--ancho); margin: 0 auto; padding: 0.35rem 1.25rem 0; font-size: 0.9375rem; color: var(--tenue); }
+#barra a { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; text-decoration: none; white-space: nowrap; }
+#barra a:hover { color: var(--hielo); }
+#barra span { display: inline-flex; align-items: center; gap: 0.5rem; text-align: right; line-height: 1.2; }
+#barra i { flex: none; width: 5px; height: 14px; border-radius: 1.5px; background: var(--acento); }
+
+/* ───────── La pieza ───────── */
+#pieza { max-width: var(--ancho); margin: 0 auto; padding: 0 1.25rem; }
+h1 {
+  font: 900 clamp(1.75rem, 7.4vw, 2.9rem)/0.98 "Doto", "Saira", sans-serif;
+  font-variation-settings: "ROND" 100; letter-spacing: -0.045em; text-wrap: balance;
+}
+#guia { margin-top: 0.6rem; min-height: 2.8em; font-size: 1.125rem; line-height: 1.4; text-wrap: pretty; }
+#guia.cambia { animation: aparece 0.35s ease-out; }
+#escena {
+  position: relative; margin: 0.5rem auto 0; overflow: hidden; background: var(--hondo); border-radius: 12px;
+  aspect-ratio: var(--razon);
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+#escena.libre { aspect-ratio: auto; width: 100%; overflow: visible; background: none; -webkit-user-select: auto; user-select: auto; }
+#escena > svg, #escena > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#escena svg text { font-family: "Saira", sans-serif; }
+#escena [tabindex], #escena .toca { cursor: pointer; }
+#escena .arrastra { cursor: grab; touch-action: none; }
+#escena .arrastra.tomado { cursor: grabbing; }
+#escena svg :focus { outline: none; }
+#escena svg :focus-visible { outline: 2px solid var(--hielo); outline-offset: 3px; }
+
+/* Textos que viven sobre el dibujo: no se achican con él. */
+.globo {
+  position: absolute; max-width: min(15rem, 62%); width: max-content; padding: 0.45rem 0.7rem; border-radius: 9px; pointer-events: none;
+  background: var(--hielo); color: var(--fondo); font-size: 0.9375rem; line-height: 1.3; font-weight: 500;
+  transform: translate(-50%, -100%); animation: globo 0.22s ease-out; z-index: 3; text-wrap: balance;
+}
+.globo.debajo { transform: translate(-50%, 0); }
+.globo.centro { transform: translate(-50%, -50%); }
+.globo.calla { background: none; color: var(--hielo); padding: 0; text-align: center; font-weight: 500; }
+.globo.tenue { color: var(--tenue); }
+.globo small { display: block; font-size: 0.8125rem; font-weight: 400; opacity: 0.8; }
+.globo.vivo { pointer-events: auto; }
+.pista { position: absolute; width: 2.75rem; height: 2.75rem; margin: -1.375rem 0 0 -1.375rem; border: 2px solid var(--hielo); border-radius: 50%; pointer-events: none; animation: pista 1.5s ease-out infinite; z-index: 2; }
+
+#controles { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.6rem; min-height: 3.75rem; padding: 0.6rem 0; }
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.35rem 1.15rem; border-radius: 99px;
+  background: var(--linea); color: var(--hielo); font-weight: 500; line-height: 1.2; text-decoration: none; text-align: center; transition: background-color 0.15s, color 0.15s, opacity 0.15s;
+}
+.boton:not(:disabled):hover { background: #2a5b66; }
+.boton.fuerte, .boton[aria-pressed="true"] { background: var(--hielo); color: var(--fondo); font-weight: 600; }
+.boton.fuerte:not(:disabled):hover { background: #fff; }
+.boton:disabled { opacity: 0.35; cursor: default; }
+
+#aviso { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; justify-content: space-between; align-items: baseline; padding-top: 0.25rem; color: var(--tenue); font-size: 0.875rem; line-height: 1.45; }
+#aviso p { flex: 1 1 24rem; max-width: 60ch; text-wrap: pretty; }
+#aviso button { min-height: 2.75rem; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+#aviso button:hover { color: var(--hielo); }
+
+/* ───────── El hallazgo ───────── */
+#hallazgo { max-width: var(--ancho); margin: 0 auto; padding: 3rem 1.25rem 0; scroll-margin-top: 1rem; }
+#hallazgo:focus { outline: none; }
+#hallazgo h2 { font-size: 0.9375rem; font-weight: 500; color: var(--tenue); }
+.frase { margin-top: 0.35rem; max-width: 28em; font-size: clamp(1.4rem, 4.4vw, 2.1rem); font-weight: 600; line-height: 1.22; text-wrap: pretty; }
+.cuerpo { display: grid; gap: 2.25rem; margin-top: 2rem; }
+.cuerpo > div > * + h3 { margin-top: 1.75rem; }
+h3 { font-size: 1.0625rem; font-weight: 700; line-height: 1.3; }
+.cuerpo p { margin-top: 0.4rem; max-width: 62ch; text-wrap: pretty; }
+.cuerpo > div > p:first-child { margin-top: 0; }
+.lista { margin-top: 0.4rem; max-width: 62ch; }
+.lista li { position: relative; padding-left: 1.1rem; }
+.lista li + li { margin-top: 0.45rem; }
+.lista li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 1.5px; background: var(--tenue); }
+.lado { color: var(--tenue); font-size: 0.9375rem; line-height: 1.5; }
+.lado h3 { color: var(--hielo); font-size: 0.9375rem; font-weight: 600; }
+.lado .titulo { color: var(--hielo); font-size: 1.0625rem; line-height: 1.4; }
+.lado .boton { margin-top: 0.9rem; }
+.tabla { margin-top: 2.25rem; overflow-x: auto; }
+table { border-collapse: collapse; font-size: 0.9375rem; line-height: 1.35; font-variant-numeric: tabular-nums; }
+caption { text-align: left; padding-bottom: 0.6rem; font-weight: 700; font-size: 1.0625rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.55rem 1.4rem 0.55rem 0; border-top: 1px solid var(--linea); min-width: 6rem; }
+th { font-weight: 600; } thead th { border-top: 0; color: var(--tenue); font-weight: 500; }
+td b { color: var(--acento); font-weight: 600; }
+#sigue { max-width: var(--ancho); margin: 3.5rem auto 0; padding: 1.75rem 1.25rem calc(2.5rem + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.75rem 2rem; }
+#sigue a { min-height: 2.75rem; display: inline-flex; align-items: center; }
+#sigue .otra { font: 900 clamp(1.3rem, 5vw, 1.8rem)/1 "Doto", "Saira", sans-serif; font-variation-settings: "ROND" 100; letter-spacing: -0.04em; text-decoration: none; }
+#sigue .otra small { display: block; font: 400 0.9375rem/1.4 "Saira", sans-serif; letter-spacing: 0; color: var(--tenue); }
+#sigue .otra:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@keyframes aparece { from { opacity: 0; transform: translateY(4px); } }
+@keyframes globo { from { opacity: 0; } }
+@keyframes pista { 0% { transform: scale(0.45); opacity: 1; } 80%, 100% { transform: scale(1.15); opacity: 0; } }
+
+@media (min-width: 60rem) {
+  .cuerpo { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 3.5rem; }
+  #guia { min-height: 1.4em; }
+}
+/* En computador el título cabe en una línea: así la escena no salta. */
+@media (min-width: 48rem) { h1 { font-size: min(3rem, (var(--ancho) - 2.5rem) / var(--letras) / 0.565); white-space: nowrap; } }
+@media (max-width: 30rem) {
+  #pieza { padding: 0 0.75rem; }
+  h1, #guia, #aviso { margin-left: 0.5rem; margin-right: 0.5rem; }
+  #guia { font-size: 1.0625rem; }
+  .boton { padding: 0.35rem 0.95rem; }
+  #controles { gap: 0.45rem; }
+  /* En el teléfono solo se angosta la escena, para que los botones queden a la vista. */
+  :root { --aire: 15.25rem; }
+  #barra, #pieza { max-width: none; }
+  #escena { width: min(100%, max(17rem, (100svh - var(--aire)) * var(--razon))); transition: width 0.25s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .pista { opacity: 1; }
+}

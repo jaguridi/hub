@@ -12,16 +12,29 @@
   <meta property="og:description" content="Lo último que hice en cada uno, su historial y con qué modelo.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hub.jaguridi.cl/">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:image" content="https://hub.jaguridi.cl/portada.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Un bloque de discos de memoria, uno por experimento, con los meses encendidos según el modelo de IA usado.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@0..100,400..900&family=Saira:wdth,wght@75..125,400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,900&family=Saira:wght@400..700&display=swap">
   <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
   <div id="pagina">
     <header id="inicio">
       <h1>Inventario de experimentos</h1>
-      <p id="intro">Juegos, sitios y aplicaciones que he construido con IA. Elige un disco para ver lo último que hice, su historial y con qué modelo. Gira el bloque para recorrer los meses.</p>
+      <p id="intro">Juegos, sitios y aplicaciones que he construido con IA.</p>
+      <div id="clave">
+        <svg viewBox="-28 -28 56 56" width="56" height="56" aria-hidden="true">
+          <circle r="27"/><circle r="22" class="pista"/><circle r="15.5" class="pista"/><circle r="9" class="pista"/>
+          <path class="C" d="M-11 19.05A22 22 0 0 0 11 19.05"/><path class="O" d="M-7.75 13.42A15.5 15.5 0 0 0 7.75 13.42"/><path class="G" d="M-4.5 7.79A9 9 0 0 0 4.5 7.79"/>
+        </svg>
+        <p>Cada disco es un experimento y cada sector, un mes. El color dice con qué modelo trabajé: Claude afuera, GPT al medio y Gemini adentro.</p>
+      </div>
       <noscript>
         <p>El inventario necesita JavaScript. Mientras tanto, estos son los que están en línea:
           <a href="https://voidcaster.j-guridi-b.workers.dev/">Voidcaster</a>,
@@ -44,18 +57,25 @@
       <div id="lista"></div>
       <div id="mes">
         <button type="button" id="mes-antes" aria-label="Mes anterior"></button>
-        <p aria-live="polite"><strong id="mes-nombre"></strong><span id="mes-cuenta"></span></p>
+        <div class="cual">
+          <p aria-live="polite"><strong id="mes-nombre"></strong><span id="mes-cuenta"></span></p>
+          <button type="button" id="ver-mes"></button>
+        </div>
         <button type="button" id="mes-despues" aria-label="Mes siguiente"></button>
       </div>
     </nav>
 
-    <section id="recientes" aria-labelledby="t-recientes">
-      <h2 id="t-recientes">Lo más reciente</h2>
+    <section id="hecho" aria-labelledby="t-hecho">
+      <div class="cabeza">
+        <h2 id="t-hecho" tabindex="-1"></h2>
+        <button type="button" id="hecho-antes" aria-label="Mes anterior"></button>
+        <button type="button" id="hecho-despues" aria-label="Mes siguiente"></button>
+      </div>
       <ol></ol>
     </section>
 
     <footer id="pie">
-      <p>Las fechas y los modelos salen de los registros de Claude Code, Codex y Antigravity en mi computador, y de los commits de cada repositorio.</p>
+      <p>Las fechas y los modelos salen de los registros de Claude Code, Codex y Antigravity, y de los commits de cada repositorio.</p>
       <p><span id="actualizado"></span> <a href="https://www.jaguridi.cl/">jaguridi.cl</a> <a href="mailto:j.guridi.b@gmail.com">j.guridi.b@gmail.com</a></p>
     </footer>
   </div>

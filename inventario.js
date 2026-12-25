@@ -51,8 +51,8 @@
   function suave(a, b, x) { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
 
   /* ───────── Datos ───────── */
-  // Los doce meses que terminan en la última actualización.
-  var fin = datos.actualizado.split("-"), escala = [];
+  // Los doce meses que terminan en la última actualización, o en el movimiento más nuevo si es posterior.
+  var fin = datos.fichas.reduce(function (m, f) { return f.historial[0][0] > m ? f.historial[0][0] : m; }, datos.actualizado).split("-"), escala = [];
   for (var i = 11; i >= 0; i--) {
     escala.push(new Date(Date.UTC(+fin[0], +fin[1] - 1 - i, 1)).toISOString().slice(0, 7));
   }
@@ -76,7 +76,7 @@
       a.appendChild(el("span", "nombre", f.nombre));
       li.appendChild(a); ul.appendChild(li);
       var d = {
-        ficha: f, li: li, fila: a, luces: luces, visible: true,
+        ficha: f, li: li, fila: a, nombre: a.lastChild, luces: luces, visible: true,
         meses: new Float32Array(escala.map(function (m) {
           return (f.meses[m] || "").split("").reduce(function (s, c) { return s + (BIT[c] || 0); }, 0);
         })),
@@ -97,7 +97,7 @@
     function () { document.documentElement.classList.add("sin-gl"); },
     function () { document.documentElement.classList.remove("sin-gl"); despertar(); });
 
-  var geo = { cx: 0, R: 0, k: INCLINADO, paso: 26, grosor: 4, alza: 0, esfera: null };
+  var geo = { cx: 0, R: 0, W: 0, nombres: 0, k: INCLINADO, paso: 26, grosor: 4, alza: 0, esfera: null };
   var elegido = null, encima = null, filtro = "todos";
   var frente = 0, frenteMeta = 11, luz = 0.9, luzMeta = 0.9, andando = false, antes = 0;
 
@@ -110,8 +110,13 @@
       grupos.forEach(function (g) { if (!g.hidden) libre -= g.firstChild.offsetHeight; });
       nav.style.setProperty("--fila", Math.max(18, Math.min(38, libre / visibles.length)).toFixed(2) + "px");
     } else {
-      geo.R = Math.max(112, Math.min(190, W * 0.33));
-      geo.cx = W - geo.R * 0.42;
+      // En el teléfono el disco se asoma por la derecha y deja libre el nombre más largo.
+      if (geo.W !== W) geo.nombres = 0;
+      visibles.forEach(function (d) { geo.nombres = Math.max(geo.nombres, d.nombre.getBoundingClientRect().right); });
+      geo.W = W;
+      var entero = W >= 700;
+      geo.R = entero ? Math.min(190, W * 0.25) : Math.max(92, Math.min(170, (W - geo.nombres - 8) / 1.42));
+      geo.cx = entero ? W - geo.R - 24 : W - geo.R * 0.42;
       nav.style.removeProperty("--fila");
     }
     nav.style.setProperty("--cx", geo.cx + "px");
@@ -130,15 +135,11 @@
       if (d.y === null) d.y = d.yMeta;
     });
     nav.style.setProperty("--tope", primero + "px");
-    // En la portada, solo los movimientos que caben enteros.
-    var marco = $("recientes").getBoundingClientRect().bottom;
-    Array.prototype.forEach.call($("recientes").querySelectorAll("li"), function (li, n) {
-      li.hidden = false;
-      li.hidden = ancho.matches ? li.getBoundingClientRect().bottom > marco : n > 4;
-    });
     var e = $("detalle").hidden ? null : $("detalle").querySelector(".esfera");
     if (e) {
       var q = e.getBoundingClientRect();
+      // Los meses se leen aunque la esfera sea chica.
+      e.style.setProperty("--letra", Math.max(10, Math.min(14, 2700 / q.width)).toFixed(1) + "px");
       // La esfera ocupa 200 de las 260 unidades del dibujo que lleva encima.
       geo.esfera = { x: q.left - o.left + q.width / 2, y: q.top - o.top + q.height / 2, r: q.width * 100 / 260, ancho: q.width };
     }
@@ -248,13 +249,75 @@
     });
     $("mes-nombre").textContent = mayus(MESES[+clave.slice(5) - 1]) + " " + clave.slice(0, 4);
     $("mes-cuenta").textContent = !cuenta ? "Ningún experimento" : cuenta === 1 ? "1 experimento" : cuenta + " experimentos";
-    $("mes-antes").disabled = n === 0;
-    $("mes-despues").disabled = n === 11;
+    $("ver-mes").textContent = "Ver " + (cuenta === 1 ? "el experimento" : "los " + cuenta + " experimentos");
+    $("ver-mes").hidden = !cuenta;
+    $("mes-antes").disabled = $("hecho-antes").disabled = n === 0;
+    $("mes-despues").disabled = $("hecho-despues").disabled = n === 11;
+    contarMes(clave);
   }
-  $("mes-antes").appendChild(icono(IZQ));
-  $("mes-despues").appendChild(icono(DER));
-  $("mes-antes").addEventListener("click", function () { ponerMes(Math.round(frenteMeta) - 1); });
-  $("mes-despues").addEventListener("click", function () { ponerMes(Math.round(frenteMeta) + 1); });
+
+  // Qué se hizo en el mes elegido: una fila por proyecto, con su último movimiento de ese mes.
+  var contado = null;
+  function enlace(f, clase) { var a = el("a", clase); a.href = "#" + f.id; return a; }
+  function contarMes(clave) {
+    if (contado === clave + filtro) return;
+    contado = clave + filtro;
+    var ol = $("hecho").querySelector("ol"), nombre = MESES[+clave.slice(5) - 1] + " de " + clave.slice(0, 4), filas = [], otros = [];
+    discos.forEach(function (d) {
+      if (!d.visible) return;
+      var h = d.ficha.historial.filter(function (x) { return x[0].slice(0, 7) === clave; });
+      if (h.length) filas.push([h, d.ficha]); else if (d.ficha.meses[clave]) otros.push(d.ficha);
+    });
+    filas.sort(function (a, b) { return a[0][0][0] < b[0][0][0] ? 1 : a[0][0][0] > b[0][0][0] ? -1 : 0; });
+    $("t-hecho").textContent = "Lo que hice en " + nombre;
+    ol.textContent = "";
+    filas.forEach(function (x) {
+      var h = x[0][0], li = el("li"), a = enlace(x[1], "cambio"), t = tiempo(h[0]);
+      t.textContent = t.textContent.slice(0, -5);
+      a.appendChild(t);
+      a.appendChild(el("strong", null, x[1].nombre));
+      a.appendChild(modelo(h[2], "span"));
+      if (x[0].length > 1) a.appendChild(el("span", "mas", "+" + (x[0].length - 1) + " más"));
+      a.appendChild(el("span", "hice", h[1]));
+      li.appendChild(a); ol.appendChild(li);
+    });
+    if (otros.length || !filas.length) {
+      var li = el("li", "otros");
+      li.appendChild(document.createTextNode(!otros.length ? "Nada registrado en este mes" + (filtro === "todos" ? "." : " con este filtro.") : filas.length ? "También trabajé en " : "Trabajé en "));
+      otros.forEach(function (f, n) {
+        if (n) li.appendChild(document.createTextNode(n < otros.length - 1 ? ", " : " y "));
+        var a = enlace(f); a.textContent = f.nombre; li.appendChild(a);
+      });
+      if (otros.length) li.appendChild(document.createTextNode(", sin un cambio que anotar."));
+      ol.appendChild(li);
+    }
+    ol.scrollTop = 0;
+  }
+  function pasarMes(paso) { ponerMes(Math.round(frenteMeta) + paso); }
+  ["mes", "hecho"].forEach(function (x) {
+    $(x + "-antes").appendChild(icono(IZQ));
+    $(x + "-despues").appendChild(icono(DER));
+    $(x + "-antes").addEventListener("click", function () { pasarMes(-1); });
+    $(x + "-despues").addEventListener("click", function () { pasarMes(1); });
+  });
+  // En el teléfono la lista del mes queda más abajo: este botón lleva hasta ella.
+  $("ver-mes").addEventListener("click", function () {
+    $("hecho").scrollIntoView({ behavior: quieto.matches ? "auto" : "smooth" });
+    $("t-hecho").focus({ preventScroll: true });
+  });
+  // Rueda del mouse: hacia abajo se retrocede en el tiempo. En un panel táctil también vale hacia los lados.
+  var rueda = 0, ultimaRueda = 0;
+  $("indice").addEventListener("wheel", function (e) {
+    if (!ancho.matches || e.ctrlKey) return;
+    e.preventDefault();
+    var lado = Math.abs(e.deltaX) > Math.abs(e.deltaY), d = (lado ? e.deltaX : -e.deltaY) * (e.deltaMode ? 30 : 1);
+    if (e.timeStamp - ultimaRueda > 250 || d * rueda < 0) rueda = 0;
+    ultimaRueda = e.timeStamp;
+    rueda += d;
+    if (Math.abs(rueda) < 60) return;
+    pasarMes(rueda > 0 ? 1 : -1);
+    rueda = 0;
+  }, { passive: false });
 
   // Qué disco hay bajo el puntero. El de más arriba tapa a los demás.
   function discoEn(e) {
@@ -266,17 +329,21 @@
     }
     return null;
   }
+  function rutaCaptura(f) { return "capturas/" + f.id + ".webp"; }
   function enfocar(d) {
     if (encima === d) return;
     if (encima) encima.fila.classList.remove("encima");
     encima = d;
-    if (d) d.fila.classList.add("encima");
+    if (d) {
+      d.fila.classList.add("encima");
+      if (d.ficha.captura && !d.vista) { d.vista = new Image(); d.vista.src = rutaCaptura(d.ficha); }
+    }
     despertar();
   }
   var bloque = $("bloque");
   bloque.addEventListener("pointerdown", function (e) {
     if (e.button) return;
-    arrastre = { x: e.clientX, desde: frenteMeta, movido: false };
+    arrastre = { x: e.clientX, desde: frenteMeta, movido: false, t: e.timeStamp, ux: e.clientX, v: 0 };
     bloque.setPointerCapture(e.pointerId);
     entrada = false;
   });
@@ -292,16 +359,19 @@
     var dx = e.clientX - arrastre.x;
     if (!arrastre.movido && Math.abs(dx) < 6) return;
     if (!arrastre.movido) { arrastre.movido = true; enfocar(null); bloque.classList.add("girando"); }
+    var pasado = e.timeStamp - arrastre.t;
+    if (pasado > 0) { arrastre.v = mezcla(arrastre.v, (e.clientX - arrastre.ux) / pasado, 0.6); arrastre.t = e.timeStamp; arrastre.ux = e.clientX; }
     frenteMeta = Math.max(-0.35, Math.min(11.35, arrastre.desde - dx / (geo.R * 0.52)));
     leerMes();
     despertar();
   });
   function soltar(e) {
     if (!arrastre) return;
-    var movido = arrastre.movido;
+    // Un gesto rápido sigue de largo; si el dedo se detuvo antes de soltar, no.
+    var movido = arrastre.movido, impulso = e.timeStamp - arrastre.t < 80 ? arrastre.v * 160 / (geo.R * 0.52) : 0;
     arrastre = null;
     bloque.classList.remove("girando");
-    if (movido) ponerMes(Math.round(frenteMeta));
+    if (movido) ponerMes(Math.round(frenteMeta - impulso));
     else if (e.type === "pointerup") { var d = discoEn(e); if (d) location.hash = d.ficha.id; }
   }
   bloque.addEventListener("pointerup", soltar);
@@ -323,14 +393,17 @@
   lista.addEventListener("pointerleave", function () { enfocar(null); });
   lista.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible")) enfocar(deFila(e)); });
   lista.addEventListener("focusout", function () { enfocar(null); });
-  $("indice").addEventListener("keydown", function (e) {
-    var v = discos.filter(function (d) { return d.visible; }), n = v.indexOf(deFila(e));
+  // ↑ ↓ recorren la lista; ← → cambian de mes o, con una ficha abierta, de proyecto.
+  addEventListener("keydown", function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var paso = e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 1;
     if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-      ponerMes(Math.round(frenteMeta) + (e.key === "ArrowLeft" ? -1 : 1));
+      if (elegido) mover(paso); else pasarMes(paso);
       e.preventDefault();
-    } else if (n >= 0 && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
-      var otro = v[n + (e.key === "ArrowDown" ? 1 : -1)];
-      if (otro) otro.fila.focus();
+    } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      var v = discos.filter(function (d) { return d.visible; }), n = v.indexOf(deFila(e));
+      if (n < 0) return;
+      if (v[n + paso]) v[n + paso].fila.focus();
       e.preventDefault();
     }
   });
@@ -416,11 +489,26 @@
     return caja;
   }
 
-  function modelo(m) {
-    var p = el("p", "modelo");
+  function modelo(m, tag) {
+    var p = el(tag || "p", "modelo");
     p.appendChild(el("i", "muestra " + familias(m)));
     p.appendChild(el("span", null, m ? junto(m) : "Sin registro del modelo"));
     return p;
+  }
+
+  // La captura se forma punto a punto, como los títulos. Repite el botón, así que el teclado la salta.
+  function verCaptura(f) {
+    var a = el("a", "captura"), img = el("img");
+    a.href = f.url;
+    a.tabIndex = -1;
+    a.setAttribute("aria-hidden", "true");
+    img.width = 960; img.height = 600; img.alt = ""; img.decoding = "async";
+    img.addEventListener("load", function () { a.classList.add("llega"); });
+    img.addEventListener("error", function () { a.remove(); detalle.classList.remove("con-captura"); medir(); });
+    img.addEventListener("animationend", function () { a.classList.replace("llega", "lista"); });
+    img.src = rutaCaptura(f);
+    a.appendChild(img);
+    return a;
   }
 
   function llenar(d) {
@@ -443,11 +531,24 @@
     botones.cerrar.addEventListener("click", cerrar);
     detalle.appendChild(barra);
 
-    var cab = el("header");
+    var cab = el("header"), rotulo = el("div", "rotulo");
     var h2 = el("h2", f.nombre.length > 14 ? "largo" : null, f.nombre);
     h2.id = "d-nombre"; h2.tabIndex = -1;
-    cab.appendChild(h2);
-    cab.appendChild(el("p", null, f.que));
+    rotulo.appendChild(h2);
+    rotulo.appendChild(el("p", "que", f.que));
+    var acceso = el("div", "acceso");
+    if (f.url) {
+      var a = el("a", "boton", f.accion);
+      a.href = f.url;
+      a.setAttribute("aria-label", f.accion + ": " + f.nombre);
+      acceso.appendChild(a);
+    }
+    acceso.appendChild(el("span", null, ESTADO[f.estado]));
+    rotulo.appendChild(acceso);
+    if (f.nota) rotulo.appendChild(el("p", "aclaracion", f.nota));
+    cab.appendChild(rotulo);
+    detalle.classList.toggle("con-captura", !!f.captura);
+    if (f.captura) cab.appendChild(verCaptura(f));
     detalle.appendChild(cab);
 
     detalle.appendChild(crearEsfera(f, historial));
@@ -460,16 +561,6 @@
     pie.appendChild(tiempo(ultimo[0]));
     nota.appendChild(pie);
     nota.appendChild(modelo(ultimo[2]));
-    var acceso = el("div", "acceso");
-    if (f.url) {
-      var a = el("a", "boton", f.accion);
-      a.href = f.url;
-      a.setAttribute("aria-label", f.accion + ": " + f.nombre);
-      acceso.appendChild(a);
-    }
-    acceso.appendChild(el("span", null, ESTADO[f.estado]));
-    nota.appendChild(acceso);
-    if (f.nota) nota.appendChild(el("p", "aclaracion", f.nota));
     nota.appendChild(el("p", "oculto", "Meses con trabajo: " + Object.keys(f.meses).map(function (k) {
       return MESES[+k.slice(5) - 1] + " " + k.slice(0, 4) + " (" + f.meses[k].split("").map(function (m) { return FAMILIA[m]; }).join(", ") + ")";
     }).join("; ") + "."));
@@ -515,8 +606,10 @@
   function mover(paso) {
     var v = discos.filter(function (d) { return d.visible; }), otro = v[v.indexOf(elegido) + paso];
     if (!otro) return;
+    var enLista = document.activeElement && document.activeElement.classList.contains("fila");
     history.replaceState(null, "", "#" + otro.ficha.id);
     elegir(otro);
+    if (enLista) { otro.fila.focus({ preventScroll: true }); return; }
     var b = botones[paso < 0 ? "antes" : "despues"];
     (b.disabled ? $("d-nombre") : b).focus({ preventScroll: true });
   }
@@ -560,19 +653,6 @@
   addEventListener("keydown", function (e) { if (e.key === "Escape" && elegido) cerrar(); });
 
   /* ───────── Portada ───────── */
-  var recientes = [];
-  datos.fichas.forEach(function (f) { f.historial.forEach(function (h) { recientes.push([h, f]); }); });
-  recientes.sort(function (a, b) { return a[0][0] < b[0][0] ? 1 : a[0][0] > b[0][0] ? -1 : 0; });
-  var vistos = {};
-  recientes.filter(function (x) { return !vistos[x[1].id] && (vistos[x[1].id] = true); }).slice(0, 8).forEach(function (x) {
-    var li = el("li"), a = el("a");
-    a.href = "#" + x[1].id;
-    a.appendChild(tiempo(x[0][0]));
-    a.appendChild(el("strong", null, x[1].nombre));
-    a.appendChild(el("span", null, x[0][1]));
-    li.appendChild(a);
-    $("recientes").querySelector("ol").appendChild(li);
-  });
   $("intro").textContent = datos.fichas.length + " " + $("intro").textContent.replace(/^J/, "j");
   $("actualizado").textContent = "Actualizado el " + (+fin[2]) + " de " + MESES[+fin[1] - 1] + " de " + fin[0] + ".";
 

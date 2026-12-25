@@ -3,7 +3,8 @@
 
    estado:  linea | restringido | local | terminado | caido
    meses:   C = Claude, O = GPT (OpenAI), G = Gemini, x = sin registro del modelo
-   historial: [fecha, qué hice, modelo]   (el primero es "lo último")            */
+   historial: [fecha, qué hice, modelo]   (el primero es "lo último")
+   captura: true si existe capturas/<id>.webp, de 960 × 600                      */
 window.INVENTARIO = {
   actualizado: "2026-12-24",
   grupos: [
@@ -16,7 +17,7 @@ window.INVENTARIO = {
     {
       id: "voidcaster", grupo: "juegos", nombre: "Voidcaster",
       que: "Juego de cartas y horror cósmico, inspirado en Dawncaster",
-      estado: "linea", url: "https://voidcaster.j-guridi-b.workers.dev/", accion: "Jugar",
+      estado: "linea", url: "https://voidcaster.j-guridi-b.workers.dev/", accion: "Jugar", captura: true,
       meses: { "2026-09": "COG", "2026-11": "G", "2026-12": "C" },
       historial: [
         ["2026-12-24", "Versión 4.0. Dos historias nuevas que se abren al terminar la original, ocho subclases y mejoras que se conservan entre intentos. Sin ellas es casi imposible ganar.", "Claude Opus 5.6"],
@@ -34,6 +35,7 @@ window.INVENTARIO = {
       id: "ultima-aurora", grupo: "juegos", nombre: "La Última Aurora",
       que: "Juego de rol que avanza cuando termino mis tareas reales",
       estado: "linea", url: "https://pmrpg.jaguridi.cl/", accion: "Abrir",
+      nota: "Se entra con una cuenta de Google.",
       meses: { "2026-08": "CO", "2026-09": "CO", "2026-10": "CO" },
       historial: [
         ["2026-10-22", "Servidor para que jueguen amigos, clases, mazmorras y refugio. Arreglé una caída al girar el teléfono.", "Claude Opus 5.5"],
@@ -47,7 +49,7 @@ window.INVENTARIO = {
     {
       id: "preludio", grupo: "juegos", nombre: "Preludio",
       que: "Juego de rol táctico, precuela de El corazón de la música",
-      estado: "linea", url: "https://juegopreludiocdm.jaguridi.cl/", accion: "Jugar",
+      estado: "linea", url: "https://juegopreludiocdm.jaguridi.cl/", accion: "Jugar", captura: true,
       nota: "En línea está la primera versión.",
       meses: { "2026-06": "C", "2026-07": "C", "2026-12": "C" },
       historial: [
@@ -110,7 +112,7 @@ window.INVENTARIO = {
     {
       id: "doble-click", grupo: "sitios", nombre: "Doble Click",
       que: "Blog diario de noticias de IA con mirada latinoamericana",
-      estado: "linea", url: "https://dobleclick.jaguridi.cl/", accion: "Leer",
+      estado: "linea", url: "https://dobleclick.jaguridi.cl/", accion: "Leer", captura: true,
       nota: "Las entradas las escribe Claude y se publican solas.",
       meses: { "2026-05": "C", "2026-06": "C", "2026-07": "C", "2026-08": "CO", "2026-09": "C", "2026-10": "C", "2026-11": "C", "2026-12": "C" },
       historial: [
@@ -127,7 +129,7 @@ window.INVENTARIO = {
     {
       id: "corazon-de-la-musica", grupo: "sitios", nombre: "El corazón de la música",
       que: "Saga de novelas, con arte, música, cómic y audiolibro",
-      estado: "linea", url: "https://corazondelamusica.jaguridi.cl/", accion: "Explorar",
+      estado: "linea", url: "https://corazondelamusica.jaguridi.cl/", accion: "Explorar", captura: true,
       meses: { "2026-06": "CO", "2026-07": "CO", "2026-08": "CO", "2026-09": "COG", "2026-10": "CO", "2026-11": "COG", "2026-12": "COG" },
       historial: [
         ["2026-12-22", "Edición final a mano de la primera novela. Revisé el prólogo y que ningún cambio contradijera al resto.", "Claude Opus 5.6"],
@@ -141,7 +143,7 @@ window.INVENTARIO = {
     {
       id: "leo-veo-juego", grupo: "sitios", nombre: "Lo que leo, veo y juego",
       que: "Mi repisa de libros, series y videojuegos",
-      estado: "linea", url: "https://ocio.jaguridi.cl/", accion: "Mirar",
+      estado: "linea", url: "https://ocio.jaguridi.cl/", accion: "Mirar", captura: true,
       meses: { "2026-09": "C", "2026-10": "C", "2026-11": "C", "2026-12": "C" },
       historial: [
         ["2026-12-23", "Lomos hechos con las portadas reales y datos al día: 774 libros, 299 series y 113 juegos.", "Claude Opus 5.6"],
@@ -153,7 +155,7 @@ window.INVENTARIO = {
     {
       id: "pagina-academica", grupo: "sitios", nombre: "Página académica",
       que: "Investigación, publicaciones, charlas y CV",
-      estado: "linea", url: "https://www.jaguridi.cl/", accion: "Visitar",
+      estado: "linea", url: "https://www.jaguridi.cl/", accion: "Visitar", captura: true,
       meses: { "2026-01": "C", "2026-02": "C", "2026-03": "C", "2026-04": "C", "2026-05": "C", "2026-06": "C", "2026-07": "CO", "2026-08": "CO", "2026-09": "CG", "2026-10": "C", "2026-11": "COG", "2026-12": "C" },
       historial: [
         ["2026-12-22", "CV nuevo y estado de las publicaciones al día.", "Claude Opus 5.6"],
@@ -167,6 +169,7 @@ window.INVENTARIO = {
       id: "participation-atlas", grupo: "sitios", nombre: "Participation Atlas",
       que: "Panel bilingüe sobre IA y participación ciudadana",
       estado: "linea", url: "https://www.jaguridi.cl/participation-atlas/", accion: "Explorar",
+      nota: "Sin el enlace del equipo se abre vacío: los datos están en una planilla.",
       meses: { "2026-11": "CO" },
       historial: [
         ["2026-11-19", "Primera versión: herramientas, países, fechas y literatura, con enlace a cada fuente. Claude ayudó a integrarlo a mi página.", "GPT-6.2 Astra"]
@@ -236,6 +239,7 @@ window.INVENTARIO = {
       estado: "linea",
       meses: { "2026-06": "C", "2026-12": "C" },
       historial: [
+        ["2026-12-24", "Al girar el bloque se lee qué hice en cada mes, y seis proyectos muestran cómo se ven.", "Claude Opus 5.6"],
         ["2026-12-24", "Rediseño cibernético. Cada experimento es un disco de memoria, y el bloque se gira para recorrer los meses.", "Claude Opus 5.6"],
         ["2026-12-23", "El hub pasó de seis tarjetas a un kárdex con historial y modelos.", "Claude Opus 5.6"],
         ["2026-06-24", "Sexta tarjeta, para el Taller de Mundos.", "Claude Opus 4.8"],

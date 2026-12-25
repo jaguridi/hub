@@ -1,4 +1,4 @@
-/* Solo los datos tienen color. Todo lo demás es hielo sobre petróleo. */
+/* Solo los datos y las capturas tienen color. Todo lo demás es hielo sobre petróleo. */
 :root {
   --fondo: #06222b;
   --hondo: #041a21;
@@ -52,6 +52,12 @@ h1, #detalle h2 {
 }
 h1 { font-size: clamp(2.3rem, 12vw, 5.5rem); }
 #intro { margin-top: 1rem; max-width: 56ch; color: var(--tenue); font-size: 1.0625rem; text-wrap: pretty; }
+#clave { display: flex; align-items: center; gap: 0.9rem; margin-top: 1rem; }
+#clave svg { flex: none; }
+#clave p { max-width: 54ch; color: var(--tenue); font-size: 0.9375rem; line-height: 1.4; text-wrap: pretty; }
+#clave circle { fill: none; stroke: var(--linea); }
+#clave .pista { stroke-width: 4.5; }
+#clave path { fill: none; stroke: var(--c); stroke-width: 4.5; }
 #inicio noscript p { margin-top: 1rem; max-width: 60ch; }
 
 /* ───────── Filtros ───────── */
@@ -81,12 +87,13 @@ h1 { font-size: clamp(2.3rem, 12vw, 5.5rem); }
   pointer-events: auto;
   display: flex; align-items: center; gap: 0.6rem;
   height: var(--fila); padding-left: 1.25rem;
-  width: calc(var(--cx, 70%) - var(--R, 6rem) * 0.42);
+  width: calc(var(--cx, 70%) - var(--R, 6rem) * 0.96);
   text-decoration: none; font-size: 1.03125rem; font-weight: 500; line-height: 1.1;
   text-shadow: 0 0 3px var(--fondo), 0 0 6px var(--fondo);
   color: var(--tenue); white-space: nowrap;
   transition: color 0.15s;
 }
+.fila .nombre { flex: none; }
 .fila.activa { color: var(--hielo); }
 .luces { flex: none; display: flex; gap: 2px; }
 .luces i { width: 4px; height: 13px; border-radius: 1px; background: var(--linea); transition: background-color 0.2s; }
@@ -103,14 +110,14 @@ h1 { font-size: clamp(2.3rem, 12vw, 5.5rem); }
 
 #bloque {
   position: absolute; top: 0; bottom: 0; right: 0;
-  left: calc(var(--cx) - var(--R) * 0.42);
+  left: calc(var(--cx) - var(--R));
   touch-action: pan-y; cursor: grab;
 }
 #bloque.girando { cursor: grabbing !important; }
 /* La ventana de lectura: lo que queda entre las dos líneas es el mes elegido. */
 #bloque::before {
   content: ""; position: absolute; pointer-events: none;
-  left: calc(var(--R) * 0.42 - var(--R) * 0.268); width: calc(var(--R) * 0.536);
+  left: calc(var(--R) * 0.732); width: calc(var(--R) * 0.536);
   top: calc(var(--tope, 0px) - 0.5rem); bottom: 0;
   border: solid var(--hielo); border-width: 0 1px; opacity: 0.4;
 }
@@ -124,25 +131,39 @@ h1 { font-size: clamp(2.3rem, 12vw, 5.5rem); }
 #mes p { text-align: center; line-height: 1.25; }
 #mes strong { display: block; font-weight: 600; font-size: 1.0625rem; }
 #mes span { color: var(--tenue); font-size: 0.875rem; }
-#mes button, .barra button {
+/* En el teléfono, todo el centro de la barra lleva a la lista del mes. */
+.cual { position: relative; flex: 1; text-align: center; }
+#ver-mes { color: var(--tenue); font-size: 0.875rem; line-height: 1.25; text-decoration: underline; text-underline-offset: 0.2em; }
+#ver-mes::after { content: ""; position: absolute; inset: -0.4rem 0; }
+#ver-mes:not([hidden]) { display: inline-block; }
+#mes #mes-cuenta { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#mes > button, .cabeza button, .barra button {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
   min-width: 2.75rem; min-height: 2.75rem; border-radius: 99px;
   transition: background-color 0.15s;
 }
-#mes button:not(:disabled):hover, .barra button:not(:disabled):hover { background: var(--linea); }
+#mes > button:not(:disabled):hover, .cabeza button:not(:disabled):hover, .barra button:not(:disabled):hover { background: var(--linea); }
 
-/* ───────── Lo más reciente ───────── */
-#recientes { padding: 2.5rem 1.25rem 0; }
-#recientes h2, #detalle h3 { font-size: 0.9375rem; font-weight: 500; color: var(--tenue); }
-#recientes ol { margin-top: 0.5rem; }
-#recientes a {
+/* ───────── Lo que hice en el mes ───────── */
+#hecho { padding: 1.75rem 1.25rem 0; scroll-margin-top: 0; }
+.cabeza { display: flex; align-items: center; }
+.cabeza h2 { margin-right: auto; font-size: 1.1875rem; font-weight: 600; line-height: 1.2; }
+.cabeza h2:focus { outline: none; }
+#detalle h3 { font-size: 0.9375rem; font-weight: 500; color: var(--tenue); }
+#hecho ol { margin-top: 0.5rem; }
+#hecho li { border-top: 1px solid var(--linea); animation: aparecer 0.25s backwards; }
+#hecho .cambio {
   display: grid; grid-template-columns: 1fr auto; column-gap: 1rem;
-  padding: 0.75rem 0; text-decoration: none; border-top: 1px solid var(--linea);
+  padding: 0.8rem 0; text-decoration: none;
 }
-#recientes strong { grid-area: 1 / 1; font-weight: 600; font-size: 1.0625rem; }
-#recientes time { grid-area: 1 / 2; color: var(--tenue); font-size: 0.9375rem; align-self: center; }
-#recientes span { grid-column: 1 / -1; color: var(--tenue); text-wrap: pretty; }
-#recientes a:hover strong { text-decoration: underline; text-underline-offset: 0.2em; }
+#hecho strong { grid-area: 1 / 1; font-weight: 600; font-size: 1.0625rem; }
+#hecho time { grid-area: 1 / 2; color: var(--tenue); font-size: 0.9375rem; place-self: center end; }
+#hecho .modelo { grid-area: 2 / 1; margin: 0; font-size: 0.875rem; }
+#hecho .hice { grid-column: 1 / -1; margin-top: 0.25rem; color: var(--tenue); text-wrap: pretty; }
+#hecho .mas { grid-area: 2 / 2; justify-self: end; color: var(--tenue); font-size: 0.875rem; }
+#hecho .cambio:hover strong { text-decoration: underline; text-underline-offset: 0.2em; }
+#hecho .otros { padding: 0.8rem 0; color: var(--tenue); font-size: 0.9375rem; }
+#hecho .otros a { color: var(--hielo); text-underline-offset: 0.2em; }
 
 #pie { padding: 2.5rem 1.25rem 2rem; color: var(--tenue); font-size: 0.875rem; display: grid; gap: 0.5rem; }
 #pie p { max-width: 70ch; }
@@ -154,17 +175,28 @@ h1 { font-size: clamp(2.3rem, 12vw, 5.5rem); }
 .barra button { padding: 0 0.75rem; font-size: 0.9375rem; }
 .barra .cerrar { margin-left: auto; }
 #detalle header { padding-top: 0.75rem; }
-#detalle h2 { font-size: clamp(2.75rem, 13vw, 5rem); overflow-wrap: anywhere; }
+#detalle h2 { font-size: clamp(2.75rem, 13vw, 5rem); overflow-wrap: break-word; }
 #detalle h2.largo { font-size: clamp(2.1rem, 9.6vw, 4rem); }
 #detalle h2:focus { outline: none; }
-#detalle header p { margin-top: 0.6rem; font-size: 1.0625rem; color: var(--tenue); max-width: 56ch; }
+#detalle .que { margin-top: 0.6rem; font-size: 1.0625rem; color: var(--tenue); max-width: 56ch; }
 
-.esfera { position: relative; width: min(100%, 24rem); aspect-ratio: 1; margin: 0.75rem auto; }
+/* La captura aparece como una trama de puntos que crecen hasta juntarse. */
+@property --punto { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+.captura { display: block; margin-top: 1.25rem; aspect-ratio: 8 / 5; border-radius: 10px; overflow: hidden; background: var(--hondo); }
+.captura img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.captura.llega img, .captura.lista img { opacity: 1; }
+.captura.llega img {
+  mask: radial-gradient(circle, #000 calc(var(--punto) - 12%), transparent var(--punto)) 0 0 / 9px 9px;
+  animation: revelar 0.9s cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+@keyframes revelar { from { --punto: 0%; } to { --punto: 115%; } }
+
+.esfera { position: relative; container-type: inline-size; width: min(100%, 18rem); aspect-ratio: 1; margin: 0.75rem auto; }
 .esfera canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .esfera svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .esfera svg, .lectura { opacity: 0; }
 .girado .esfera svg, .girado .lectura { opacity: 1; transition: opacity 0.35s; }
-.esfera text { fill: var(--tenue); font-size: 10px; font-weight: 500; text-anchor: middle; }
+.esfera text { fill: var(--tenue); font-size: var(--letra, 10px); font-weight: 500; text-anchor: middle; }
 .esfera text.con { fill: var(--hielo); font-weight: 650; }
 .brazo { transition: transform 0.7s cubic-bezier(0.3, 1.25, 0.5, 1), opacity 0.2s; }
 .brazo path { stroke: var(--hielo); stroke-width: 1.4; }
@@ -177,22 +209,22 @@ h1 { font-size: clamp(2.3rem, 12vw, 5.5rem); }
   position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none;
   line-height: 1.15;
 }
-.lectura b { font-size: 1.1875rem; font-weight: 650; }
-.lectura span { font-size: 0.875rem; color: var(--tenue); }
+.lectura b { font-size: min(1.1875rem, 7cqw); font-weight: 650; }
+.lectura span { font-size: min(0.875rem, 5.2cqw); color: var(--tenue); }
 
 .texto { animation: aparecer 0.35s 0.15s backwards; }
 .ultimo .hice { margin-top: 0.4rem; font-size: 1.3125rem; line-height: 1.4; font-weight: 500; text-wrap: pretty; }
 .firma { margin-top: 0.75rem; }
 .firma, .modelo, .movimientos time { font-size: 0.9375rem; color: var(--tenue); }
 .modelo { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.2rem; color: var(--hielo); }
-.acceso { display: flex; align-items: center; gap: 1rem; margin-top: 1.25rem; color: var(--tenue); font-size: 0.9375rem; }
+.acceso { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; color: var(--tenue); font-size: 0.9375rem; }
 .boton {
   display: inline-flex; align-items: center; min-height: 2.875rem; padding: 0 1.6rem; border-radius: 99px;
   background: var(--hielo); color: var(--fondo); font-weight: 650; font-size: 1.0625rem; text-decoration: none;
   transition: background-color 0.15s;
 }
 .boton:hover { background: #fff; }
-.aclaracion { margin-top: 0.9rem; color: var(--tenue); font-size: 0.9375rem; }
+.aclaracion { margin-top: 0.6rem; color: var(--tenue); font-size: 0.9375rem; }
 #detalle .t-antes { margin-top: 2rem; }
 .movimientos { margin-top: 0.5rem; }
 .movimientos li { padding: 0.8rem 0; border-top: 1px solid var(--linea); transition: border-color 0.2s; }
@@ -201,6 +233,15 @@ h1 { font-size: clamp(2.3rem, 12vw, 5.5rem); }
 
 @keyframes aparecer { from { opacity: 0; } }
 
+/* ───────── Tableta: el bloque entra completo y la captura va al lado del título ───────── */
+@media (min-width: 700px) {
+  .con-captura header { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr); column-gap: clamp(1.5rem, 2.6vw, 3.5rem); }
+  .captura { margin-top: 0; }
+  #detalle.con-captura h2 { font-size: 6.2vw; }
+  #detalle.con-captura h2.largo { font-size: 4.8vw; }
+  .esfera { width: 22rem; }
+}
+
 /* ───────── Pantalla ancha: el bloque a la izquierda, siempre a la vista ───────── */
 @media (min-width: 1000px) and (min-height: 620px) {
   :root { --indice: clamp(30rem, 42vw, 40rem); --margen: clamp(1.75rem, 3.2vw, 4rem); }
@@ -208,7 +249,7 @@ h1 { font-size: clamp(2.3rem, 12vw, 5.5rem); }
   #pagina {
     display: grid; height: 100dvh;
     grid-template: auto auto 1fr auto / var(--indice) minmax(0, 1fr);
-    grid-template-areas: "indice filtros" "indice inicio" "indice recientes" "indice pie";
+    grid-template-areas: "indice filtros" "indice inicio" "indice hecho" "indice pie";
   }
   #indice {
     grid-area: indice; margin: 0; height: 100dvh;
@@ -217,26 +258,43 @@ h1 { font-size: clamp(2.3rem, 12vw, 5.5rem); }
   #lienzo { position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 0; }
   #lista { z-index: 1; padding: clamp(1rem, 3.5vh, 2.75rem) 0 0; overflow: hidden; }
   .grupo h2, .grupo:first-child h2 { height: clamp(26px, 4.25vh, 40px); padding: 0 0 0.35rem 1.75rem; font-size: 0.875rem; }
-  .fila { padding-left: 1.75rem; font-size: min(0.9375rem, var(--fila) * 0.75); width: calc(var(--cx) - var(--R) * 0.96); }
+  .fila { padding-left: 1.75rem; font-size: min(0.9375rem, var(--fila) * 0.75); }
   .luces i { height: 11px; }
-  #bloque { z-index: 1; left: calc(var(--cx) - var(--R)); right: auto; width: calc(var(--R) * 2); bottom: 4.5rem; }
-  #bloque::before { left: calc(var(--R) * 0.732); bottom: 0; }
+  #bloque { z-index: 1; right: auto; width: calc(var(--R) * 2); bottom: 4.5rem; }
+  #bloque::before { bottom: 0; }
   #mes {
     position: relative; z-index: 1; background: none; height: 4.5rem; padding: 0;
     width: calc(var(--R) * 2); margin-left: calc(var(--cx) - var(--R));
   }
+  #mes #ver-mes { display: none; }
+  #mes #mes-cuenta { clip-path: none; position: static; width: auto; height: auto; }
 
   #filtros { grid-area: filtros; padding: 1.25rem var(--margen) 0; }
   #filtros button { min-height: 2.25rem; }
-  #inicio { grid-area: inicio; padding: clamp(1.5rem, 6vh, 4.5rem) var(--margen) 0; position: relative; z-index: 1; }
-  h1 { font-size: clamp(3.6rem, 6.5vw, 8rem); }
-  #recientes { grid-area: recientes; padding: clamp(1.25rem, 4vh, 3rem) var(--margen) 0; min-height: 0; overflow: hidden; position: relative; z-index: 1; }
-  #recientes a { grid-template-columns: 6.5rem 11.5rem minmax(0, 1fr); align-items: baseline; padding: 0.6rem 0; }
-  #recientes time { grid-area: 1 / 1; align-self: auto; }
-  #recientes strong { grid-area: 1 / 2; font-size: 1rem; }
-  #recientes span { grid-area: 1 / 3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4; }
+  #inicio { grid-area: inicio; padding: clamp(1.25rem, 5vh, 4.5rem) var(--margen) 0; position: relative; z-index: 1; }
+  h1 { font-size: clamp(3.4rem, min(6.5vw, 10vh), 8rem); }
+  #hecho {
+    grid-area: hecho; padding: clamp(1rem, 3.5vh, 2.5rem) var(--margen) 0; min-height: 0;
+    display: flex; flex-direction: column; position: relative; z-index: 1;
+  }
+  .cabeza button { min-width: 2.25rem; min-height: 2.25rem; }
+  #hecho ol {
+    flex: 1; min-height: 0; margin-top: 0.25rem; padding: 0 0.75rem 1.5rem 0; overflow-y: auto;
+    scrollbar-width: thin; scrollbar-color: var(--linea) transparent;
+    mask-image: linear-gradient(#000 calc(100% - 2rem), transparent);
+  }
+  #hecho .cambio { grid-template-columns: 3.5rem 11.5rem minmax(0, 1fr); column-gap: 0.75rem; align-items: baseline; padding: 0.55rem 0; }
+  #hecho time { grid-area: 1 / 1; place-self: auto; }
+  #hecho strong { grid-area: 1 / 2; font-size: 1rem; line-height: 1.4; }
+  #hecho .modelo { grid-area: 2 / 2; }
+  #hecho .hice {
+    grid-area: 1 / 3 / span 2 / auto; margin: 0; line-height: 1.4;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  #hecho .mas { grid-area: 2 / 1; justify-self: auto; }
+  #pie p { max-width: none; text-wrap: pretty; }
   #pie { grid-area: pie; padding: 1rem var(--margen) 1.25rem; font-size: 0.8125rem; gap: 0.15rem; position: relative; z-index: 1; }
-  .abierto #inicio, .abierto #recientes, .abierto #pie { visibility: hidden; }
+  .abierto #inicio, .abierto #hecho, .abierto #pie { visibility: hidden; }
 
   #detalle {
     left: var(--indice); top: 4rem; z-index: 2; background: none; overflow: hidden;
@@ -250,10 +308,15 @@ h1 { font-size: clamp(2.3rem, 12vw, 5.5rem); }
   #detalle header { grid-area: cab; padding-top: clamp(0.5rem, 2.5vh, 1.75rem); }
   #detalle h2 { font-size: clamp(3.4rem, 6vw, 7rem); }
   #detalle h2.largo { font-size: clamp(2.5rem, 4vw, 4.6rem); }
+  .con-captura header { column-gap: clamp(1.5rem, 2.6vw, 3.5rem); }
+  #detalle.con-captura h2 { font-size: clamp(2.2rem, 3.8vw, 4.6rem); }
+  #detalle.con-captura h2.largo { font-size: clamp(1.8rem, 2.9vw, 3.5rem); }
+  .con-captura .captura { margin-right: 0.75rem; align-self: start; }
   .esfera {
     grid-area: esfera; margin: 0; align-self: start; justify-self: center;
-    width: min(100%, 100dvh - 19rem); margin-top: clamp(0.5rem, 2.5vh, 1.5rem);
+    width: min(100%, 100dvh - 22rem); margin-top: clamp(0.5rem, 2.5vh, 1.5rem);
   }
+  .con-captura .esfera { width: min(100%, 100dvh - 25.5rem); }
   .esfera canvas { display: none; }
   .texto {
     grid-area: texto; overflow-y: auto; padding: clamp(1rem, 4vh, 2.25rem) 0.75rem 2.5rem 0;
@@ -266,16 +329,18 @@ h1 { font-size: clamp(2.3rem, 12vw, 5.5rem); }
 @media (min-width: 1000px) and (max-width: 1239.98px) and (min-height: 620px) {
   #detalle { top: 6.5rem; }
   .barra { padding-top: 0.25rem; }
-  .esfera { width: min(100%, 100dvh - 21.5rem); }
+  .esfera { width: min(100%, 100dvh - 25rem); }
+  .con-captura .esfera { width: min(100%, max(11rem, 100dvh - 28rem)); }
+  h1 { font-size: 5.8vw; }
   .fila { font-size: min(0.875rem, var(--fila) * 0.75); }
-  #recientes a { grid-template-columns: 5.5rem 9.5rem minmax(0, 1fr); }
+  #hecho .cambio { grid-template-columns: 3.25rem 9.5rem minmax(0, 1fr); }
 }
 
 @media (min-width: 1500px) and (min-height: 900px) {
   :root { --indice: clamp(40rem, 38vw, 48rem); }
   .fila { font-size: 1.125rem; }
   .grupo h2, .grupo:first-child h2 { font-size: 1rem; }
-  #intro, #detalle header p { font-size: 1.25rem; }
+  #intro, #detalle .que { font-size: 1.25rem; }
   .ultimo .hice { font-size: 1.5rem; }
   .movimientos .hice { font-size: 1.0625rem; }
 }

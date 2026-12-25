@@ -5,8 +5,8 @@ muestra lo último que hice, su historial y con qué modelo. Es una página est�
 sin dependencias ni compilación.
 
 Cada experimento es un disco de memoria con doce sectores, uno por mes, y tres pistas:
-Claude afuera, GPT al medio y Gemini adentro. Arrastrar el bloque hacia los lados cambia
-el mes que queda al frente. Al elegir un disco, sale del bloque y se convierte en la
+Claude afuera, GPT al medio y Gemini adentro. Al girar el bloque (arrastrando, con la rueda,
+con ← → o con los botones) cambia el mes que queda al frente, y al lado se lee qué hice en él. Al elegir un disco, sale del bloque y se convierte en la
 esfera de su ficha.
 
 **En producción:** https://hub.jaguridi.cl
@@ -19,6 +19,8 @@ experimentos.js   los datos: es lo único que hay que editar para actualizar
 inventario.js     arma la lista, los filtros y las fichas; mueve los discos
 discos.js         dibuja los discos con WebGL2 (sin WebGL, la lista y las fichas siguen completas)
 estilo.css
+capturas/         cómo se ve cada sitio, <id>.webp de 960 × 600
+portada.jpg       imagen que sale al compartir el enlace, 1200 × 630
 favicon.svg
 CNAME             hub.jaguridi.cl (dominio de GitHub Pages)
 .nojekyll
@@ -36,11 +38,15 @@ El primero de la lista es «lo último». Si no sabes el modelo, pon `null` y la
 que no hay registro. Después:
 
 1. En `meses`, agrega la letra de la familia: `C` Claude, `O` GPT, `G` Gemini, `x` sin registro.
-2. Cambia `actualizado` al principio del archivo. La escala muestra los doce meses que terminan ahí.
+2. Cambia `actualizado` al principio del archivo. La escala muestra los doce meses que terminan ahí,
+   o en el movimiento más nuevo si es posterior.
 
 `estado` puede ser `linea`, `restringido`, `local`, `terminado` o `caido`. Solo las fichas con
 `url` tienen botón y aparecen en «Se pueden visitar». Cada ficha tiene enlace directo:
 `hub.jaguridi.cl/#voidcaster`.
+
+Para mostrar cómo se ve un proyecto, guarda `capturas/<id>.webp` y agrega `captura: true` a su
+ficha. Antes de subirla, revisa que no muestre nombres ni datos privados: por eso FitFamily no tiene.
 
 **El repo y la página son públicos.** No anotes aquí nombres de familiares, datos de
 terceros ni trabajos sin publicar.

@@ -130,7 +130,7 @@
   }
   // Un control de un solo eje. o: { etiqueta, min, max, valor, paso, eje, recorrido, texto(v), cambia(v), suelta(v), libre() }
   function deslizador(n, o) {
-    let v = o.valor, base = 0;
+    let v = o.valor, base = 0, tecla = false;
     const rango = o.max - o.min;
     crear(n, { role: "slider", tabindex: 0, "aria-label": o.etiqueta, "aria-valuemin": o.min, "aria-valuemax": o.max }, []);
     function poner(x, avisa) {
@@ -147,15 +147,16 @@
     n.addEventListener("keydown", e => {
       const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
       if (!d || o.libre && !o.libre()) return;
-      e.preventDefault(); poner(v + d * (o.paso || rango / 20), true);
+      e.preventDefault(); tecla = true; poner(v + d * (o.paso || rango / 20), true);
     });
-    n.addEventListener("keyup", e => { if (o.suelta && e.key.slice(0, 5) === "Arrow") o.suelta(v); });
+    // Solo se suelta lo que antes se movió: así una tecla suelta no despierta un control ya cerrado.
+    n.addEventListener("keyup", e => { if (tecla && e.key.slice(0, 5) === "Arrow") { tecla = false; if (o.suelta) o.suelta(v); } });
     poner(v);
     return { get valor() { return v; }, poner };
   }
   // Algo que se mueve en dos direcciones. o: { etiqueta, x, y, paso, limites:[x0,y0,x1,y1], mueve(x,y), suelta(x,y), libre() }
   function movible(n, o) {
-    let x = o.x, y = o.y, bx = 0, by = 0;
+    let x = o.x, y = o.y, bx = 0, by = 0, tecla = false;
     const L = o.limites || [0, 0, W, H];
     crear(n, { tabindex: 0, role: "button", "aria-label": o.etiqueta }, []);
     const poner = (a, b, avisa) => { x = limita(a, L[0], L[2]); y = limita(b, L[1], L[3]); if (avisa) o.mueve(x, y); };
@@ -167,9 +168,9 @@
     n.addEventListener("keydown", e => {
       const d = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
       if (!d || o.libre && !o.libre()) return;
-      e.preventDefault(); poner(x + d[0] * (o.paso || 20), y + d[1] * (o.paso || 20), true);
+      e.preventDefault(); tecla = true; poner(x + d[0] * (o.paso || 20), y + d[1] * (o.paso || 20), true);
     });
-    n.addEventListener("keyup", e => { if (o.suelta && e.key.slice(0, 5) === "Arrow") o.suelta(x, y); });
+    n.addEventListener("keyup", e => { if (tecla && e.key.slice(0, 5) === "Arrow") { tecla = false; if (o.suelta) o.suelta(x, y); } });
     return { poner, get x() { return x; }, get y() { return y; } };
   }
   // Algo que se toca: responde también a Enter y a la barra espaciadora.

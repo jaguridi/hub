@@ -17,7 +17,7 @@ window.INVESTIGACION = {
       id: "context-matters", grupo: "gobernar", nombre: "Palancas trabadas",
       que: "Sobre medir si un municipio está listo para la IA.",
       titulo: "Context Matters: Localising UNESCO's Readiness Assessment Methodology", tipo: "Informe",
-      autores: "Adya Danaditya, Jose Antonio Guridi Bustos, Shazade Jameson, Cristina Martinez Pinto",
+      autores: "Adya Danaditya, Jose Antonio Guridi Bustos, Shazade Jameson, Cristina Martínez Pinto",
       donde: "UNESCO, 2026", url: "https://unesdoc.unesco.org/ark:/48223/pf0000397306", pieza: "1 minuto",
       hallazgo: "Los exámenes nacionales de IA preguntan por cosas que un municipio no controla. Las Condes creó su propio índice con las que sí puede cambiar.",
       anios: { "2026": "I" }, historial: [["2026", "Publicado por UNESCO"]]
@@ -48,7 +48,7 @@ window.INVESTIGACION = {
       titulo: "Recomendaciones para la implementación de sandboxes regulatorios de IA", lengua: "es", tipo: "Informe",
       autores: "Jose A. Guridi, Pilar Trivelli",
       donde: "Banco Interamericano de Desarrollo, 2025", url: "https://publications.iadb.org/es/recomendaciones-para-la-implementacion-de-sandboxes-regulatorios-de-ia", pieza: "2 minutos",
-      hallazgo: "Un buen sandbox permite saltarse una regla concreta. A cambio fija dónde, cuándo, quién responde y qué obliga a detener la prueba.",
+      hallazgo: "Un sandbox puede dejar que un invento se salte una regla concreta. A cambio fija dónde, cuándo, quién responde y qué obliga a detener la prueba.",
       anios: { "2025": "I" }, historial: [["2025-09", "Publicado por el BID"]]
     },
     {
@@ -57,7 +57,7 @@ window.INVESTIGACION = {
       titulo: "Sandboxes regulatorios como herramientas de prototipado de política pública: piloteando la Ley de Protección de Datos Personales en Chile", lengua: "es", tipo: "Capítulo de libro",
       autores: "Jose A. Guridi, Carla Illanes",
       donde: "En Actas de las Primeras Jornadas Latinoamericanas de Derecho y Tecnología, Tirant lo Blanch, 2025", pieza: "2 minutos",
-      hallazgo: "Una propuesta para Chile: usar los 24 meses previos a la nueva ley de datos para ensayar su reglamento con algunas empresas y corregirlo a tiempo.",
+      hallazgo: "Una propuesta para Chile: usar los 24 meses previos a la nueva ley de datos para ensayar uno de sus reglamentos con algunas empresas y corregirlo a tiempo.",
       anios: { "2024": "R", "2025": "I" },
       historial: [["2025", "Publicado como capítulo"], ["2024-09", "Presentado en las Jornadas Latinoamericanas de Derecho y Tecnología"]]
     },
@@ -88,7 +88,7 @@ window.INVESTIGACION = {
       autores: "Iñaki Goñi, Jose A. Guridi",
       donde: "En Science, Society and Innovation, editado por G. Pellegrini y C. Piccolo, Vernon Press, 2027", url: "https://vernonpress.com/book/2626", pieza: "1 minuto",
       hallazgo: "En plena crisis, la participación ciudadana resistió mejor las críticas de frente que el desgaste silencioso: pocos recursos, un equipo sobrecargado y tareas encargadas a terceros.",
-      anios: { "2027": "I" }, historial: [["2027-01", "Capítulo 7 de Science, Society and Innovation"]]
+      anios: { "2027": "I" }, historial: [["2027", "Capítulo 7 de Science, Society and Innovation, a la venta desde noviembre de 2026"]]
     },
     {
       id: "park-for-all", grupo: "decidir", nombre: "Nadie entra solo",
@@ -97,7 +97,7 @@ window.INVESTIGACION = {
       autores: "Rosie Nguyen, Lee Humphreys, Maria Goula, Cristobal Cheyre, Duarte Santo, Jose A. Guridi, Marco Rangel",
       donde: "Journal of Ethnic and Migration Studies, 2026", url: "https://doi.org/10.1080/1369183X.2026.2655878", pieza: "1 minuto y medio",
       hallazgo: "Para inmigrantes entrevistados en Los Ángeles, un parque guarda la tierra de su familia, los abuelos y la comunidad. A veces también guarda miedo.",
-      anios: { "2026": "R" }, historial: [["2026", "Publicado en Journal of Ethnic and Migration Studies"]]
+      anios: { "2026": "R" }, historial: [["2026-04-07", "Publicado en Journal of Ethnic and Migration Studies"]]
     },
     {
       id: "fake-perfects", grupo: "decidir", nombre: "El error que conversa",
@@ -110,7 +110,7 @@ window.INVESTIGACION = {
     },
     {
       id: "thoughtful-nlp", grupo: "decidir", nombre: "¿A quién le toca?",
-      que: "Sobre por qué los gobiernos no usan programas que leen opiniones.",
+      que: "Sobre por qué los gobiernos usan poco los programas que leen opiniones.",
       titulo: "Thoughtful Adoption of NLP for Civic Participation: Understanding Differences Among Policymakers", tipo: "Artículo de congreso",
       autores: "Jose A. Guridi, Cristobal Cheyre, Qian Yang",
       donde: "Proceedings of the ACM on Human-Computer Interaction, 9(2), CSCW 2025", url: "https://doi.org/10.1145/3711091", pieza: "1 minuto",
@@ -123,7 +123,7 @@ window.INVESTIGACION = {
       titulo: "Translocal Imaginaries and Sense of Belonging: Narratives and Mythologies in the Design of the Migrant Urban Commons", tipo: "Artículo de congreso",
       autores: "Duarte Santo, Maria Goula, Lee Humphreys, Cristobal Cheyre, Jose A. Guridi, Marco Rangel",
       donde: "AMPS Proceedings Series, 40(1), 565-577, 2025", url: "https://amps-research.com/wp-content/uploads/2025/03/Amps-Proceedings-Series_40.1.pdf", pieza: "1 minuto y medio",
-      hallazgo: "Mezclar los símbolos de todos puede borrarlos y ponerlos en fila puede volverlos adorno. Proponemos dejar lugar para que la gente acumule recuerdos.",
+      hallazgo: "Mezclar los símbolos de todos puede diluirlos y ponerlos en fila puede volverlos adorno. Proponemos dejar lugar para que la gente acumule recuerdos.",
       anios: { "2025": "R" }, historial: [["2025", "Publicado en AMPS Proceedings Series, 40(1)"]]
     },
     {
@@ -132,7 +132,7 @@ window.INVESTIGACION = {
       titulo: "Image Generative AI to Design Public Spaces: a Reflection of how AI Could Improve Co-Design of Public Parks", tipo: "Artículo de revista",
       autores: "Jose A. Guridi, Cristobal Cheyre, Maria Goula, Duarte Santo, Lee Humphreys, Achilleas Souras, Aishwarya Shankar",
       donde: "Digital Government: Research and Practice, 6(1), 2025", url: "https://doi.org/10.1145/3656588", pieza: "1 minuto y medio",
-      hallazgo: "La IA dibuja parques en segundos y rellena lo que nadie dijo. Quienes diseñan necesitan poder preguntarle a la imagen por qué puso cada cosa.",
+      hallazgo: "La IA dibuja en segundos los parques que la gente describe. Quienes diseñan echaron de menos poder preguntarle a la imagen por qué puso cada cosa.",
       anios: { "2024": "R", "2025": "R" }, historial: [["2025-02", "Publicado en Digital Government: Research and Practice"], ["2024-04", "Disponible en línea"]]
     },
     {
@@ -187,7 +187,7 @@ window.INVESTIGACION = {
       titulo: "Are You Anonymous? Inferring Personal Information from Nonverbal Behavior Data Tracked in Immersive Virtual Reality", tipo: "Artículo de congreso",
       autores: "Yeonju Jang, Jose A. Guridi, Daniel Molitor, Rachel Kwon, Sneha Nagarajan",
       donde: "CSCW 2023 Companion", url: "https://doi.org/10.1145/3584931.3607004", pieza: "1 minuto y medio",
-      hallazgo: "Al ver los movimientos de alguien en realidad virtual, 40 personas adivinaron su edad, género o estatura casi igual que una ruleta a ciegas.",
+      hallazgo: "Al ver los movimientos de alguien en realidad virtual, 40 personas casi nunca adivinaron cómo era mejor que el azar. Solo asomaron ventajas mínimas en edad, inglés nativo y peso.",
       anios: { "2023": "R" }, historial: [["2023-10", "Publicado en CSCW 2023 Companion"]]
     }
   ]

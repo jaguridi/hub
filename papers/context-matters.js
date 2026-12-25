@@ -20,7 +20,7 @@ empezar(async function (K) {
   const PAL = [
     { n: "Reglas", pais: "¿Hay leyes sobre IA?", comuna: alto ? "¿Hay normas propias de ética y datos?" : "¿Hay normas internas de ética, datos y compras?", sujeta: "Las leyes las hace el Congreso.", halla: alto ? "Faltaba un encargado de datos." : "Faltaba un encargado formal de datos." },
     { n: "Dinero", pais: "¿Cuánto se invierte en investigación?", comuna: alto ? "¿Presupuesto fijo o piloto suelto?" : "¿La IA tiene presupuesto fijo o es un piloto suelto?", sujeta: "Esa cifra es de todo el país.", halla: alto ? "El informe no da la respuesta." : "Pregunta útil. El informe no publica la respuesta." },
-    { n: "Infraes\u00ADtructura", pais: "¿Qué conectividad tiene el país?", comuna: alto ? "¿La usan pocas oficinas o todas?" : "¿La usan unas pocas oficinas o todo el municipio?", sujeta: "La red nacional no depende de ti.", halla: alto ? "La usaban unos pocos grupos." : "Se usaba en unos pocos grupos, y eso frenaba lo demás." }
+    { n: "Infraes\u00ADtructura", pais: "¿Qué conectividad tiene el país?", comuna: alto ? "¿La usan pocas oficinas o todas?" : "¿La usan unas pocas oficinas o todo el municipio?", sujeta: "La red nacional no depende de ti.", halla: alto ? "La usaban unos pocos grupos." : "Se usaba en unos pocos grupos, y eso limitaba su alcance." }
   ];
   const y0 = alto ? 412 : 330, y1 = alto ? 215 : 110, alt = y0 - y1;
   let escala = 0, intentos = 0, seguir = null, globo = null;

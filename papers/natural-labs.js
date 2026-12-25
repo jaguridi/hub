@@ -64,7 +64,7 @@ empezar(async function (K) {
   for (const p of A.piezas) { await K.animar(420, t => p.setAttribute("opacity", t)); await K.espera(320); }
   A.centro.setAttribute("opacity", 1); await K.espera(500); parar(); luces.forEach(c => c.remove()); if (toco) toco.quitar(); obra = false;
   await K.animar(400, t => cerca.setAttribute("opacity", 1 - t)); cerca.remove();
-  K.decir("Lista. Rápida y perfecta. El equipo se va.");
+  K.decir("Lista. Mantenerla también queda en manos de afuera.");
   await K.elegir(["Ir a la segunda base"]);
 
   /* 2. La derecha la armas tú */

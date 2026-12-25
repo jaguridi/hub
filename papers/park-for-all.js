@@ -28,9 +28,9 @@ empezar(async function (K) {
   svg.append(elastico, dedo, yo);
   const CRUCES = [
     { fuerzas: [], color: C.hielo, guia: "Cruza el parque hasta la otra puerta. Lleva el punto con el dedo.", fin: "Derecho y sin desvíos. Todavía es solo un parque." },
-    { capa: "De quién vengo", color: C.oro, lugar: "frutales", fuerzas: [["frutales", 5200, 230]], guia: "Ahora crúzalo con el recuerdo de una madre salvadoreña.", frase: "«Es una forma de traer de vuelta lo que tenía en casa.»", nota: "Su madre va hacia los mangos, los cocos y los paltos.", fin: "El parque es el mismo. El mango tiraba." },
-    { capa: "De quién vengo", color: C.oro, lugar: "romero", hueco: true, fuerzas: [["romero", 5200, 230]], guia: "Otra persona. Su abuela juntaba hierbas en El Salvador.", frase: "«…juntando hierbas o viendo crecer el romero.»", nota: "Ver romero le recuerda a su abuela, a quien casi no ve.", fin: "Llegaste al arbusto, y al lado quedó un hueco." },
-    { capa: "Con quién estoy", color: C.rosa, lugar: "cancha", fuerzas: [["cancha", 4600, 230], ["patrulla", -7600, 150]], guia: "Un recuerdo de México tira hacia la cancha. Hoy, además, hay una patrulla junto al camino.", frase: "«En los parques hice muchas de mis conexiones.»", nota: "Creció como hijo único, con padres que siempre trabajaban.", fin: "Otra persona contó: «Muchos de mis amigos evitan activamente estos espacios». Por eso el rodeo." }
+    { capa: "De quién vengo", color: C.oro, lugar: "frutales", fuerzas: [["frutales", 5200, 230]], guia: "Ahora crúzalo con el recuerdo de alguien que llegó de El Salvador.", frase: "«Es una forma, para ella, de traer de vuelta lo que tenía en casa.»", nota: "Su madre va hacia los mangos, los cocos y los paltos.", fin: "El parque es el mismo. El mango tiraba." },
+    { capa: "De quién vengo", color: C.oro, lugar: "romero", hueco: true, fuerzas: [["romero", 5200, 230]], guia: "Otro recuerdo de El Salvador: el de una abuela y sus plantas.", frase: "«…juntando hierbas o viendo crecer el romero.»", nota: "Las plantas nativas le recuerdan a su abuela, a quien casi no ve.", fin: "Llegaste al arbusto, y al lado quedó un hueco." },
+    { capa: "Con quién estoy", color: C.rosa, lugar: "cancha", fuerzas: [["cancha", 4600, 230], ["patrulla", -7600, 150]], guia: "El recuerdo de alguien de México tira hacia la cancha. Hoy, además, hay una patrulla junto al camino.", frase: "«En los parques hice muchas de mis conexiones.»", nota: "Creció como hijo único, con padres que siempre trabajaban.", fin: "Otra persona contó: «Muchos de mis amigos evitan activamente estos espacios». Por eso el rodeo." }
   ];
   let p = { x: A.x, y: A.y, vx: 0, vy: 0 }, f = { x: A.x, y: A.y }, tomado = false, activo = null, traza = [], linea = null, alLlegar = null, tension = 0, visto = false, globo = null;
   const pinta = () => yo.setAttribute("transform", `translate(${p.x} ${p.y})`); pinta();
@@ -81,7 +81,7 @@ empezar(async function (K) {
   /* Las cuatro líneas juntas */
   CRUCES[1].linea.setAttribute("stroke", C.verde);
   CRUCES.forEach(c => c.linea.setAttribute("opacity", 1));
-  const TODAS = [["De dónde vengo", [1, 2], "Un mango o un romero traen otro país."], ["De quién vengo", [1, 2], "La madre va a los frutales. La abuela aparece en un arbusto."], ["Con quién estoy", [3], "En la cancha se hacen amigos, a veces sin hablar el mismo idioma. Y con algunos se da un rodeo."]];
+  const TODAS = [["De dónde vengo", [1, 2], "Un mango o un romero traen otro país."], ["De quién vengo", [1, 2], "La madre va a los frutales. La abuela aparece en un arbusto."], ["Con quién estoy", [3], "En la cancha se hacen amigos, a veces sin decir palabra. Y con algunos se da un rodeo."]];
   K.decir("El mismo parque, cuatro cruces. ¿Qué tiraba de cada línea?");
   const vistos = new Set();
   await new Promise(r => {

@@ -15,7 +15,7 @@ function tabla(t) {
   return `
     <div class="tabla" tabindex="0" role="region" aria-label="${e(t.titulo)}">
       <table>
-        <caption>${e(t.titulo)}</caption>
+        <caption><span>${e(t.titulo)}</span></caption>
         <thead><tr>${t.cabeza.map(c => c ? `<th scope="col">${e(c)}</th>` : "<td></td>").join("")}</tr></thead>
         <tbody>
 ${t.filas.map(f => `          <tr><th scope="row">${e(f[0])}</th>${f.slice(1).map(c => `<td>${celda(c)}</td>`).join("")}</tr>`).join("\n")}

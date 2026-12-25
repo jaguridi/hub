@@ -6,7 +6,7 @@
    historial: [fecha, qué hice, modelo]   (el primero es "lo último")
    captura: true si existe capturas/<id>.webp, de 960 × 600                      */
 window.INVENTARIO = {
-  actualizado: "2026-12-24",
+  actualizado: "2026-12-25",
   grupos: [
     { id: "juegos", nombre: "Juegos" },
     { id: "sitios", nombre: "Sitios" },

@@ -58,7 +58,7 @@ empezar(async function (K) {
     const u = (x + 1) / 2, e = K.suave(abierto);
     luces.forEach((l, i) => {
       const orilla = K.mezcla(T.sa[i], T.sb[i], K.suave(K.limita(u, 0, 1))), medio = 1 - Math.pow(Math.abs(x), .8);
-      const v = K.mezcla(orilla * (1 - medio * .35), .86 + .14 * Math.sin(t * 5 + i * 1.7), e);
+      const v = K.mezcla(orilla * (1 - medio * .35), .74 + .1 * Math.sin(t * 5 + i * 1.7), e);
       l.v += (v - l.v) * Math.min(1, dt * 9);
       l.foco.setAttribute("opacity", (.06 + .94 * l.v).toFixed(3)); l.halo.setAttribute("opacity", l.v.toFixed(3)); l.rot.setAttribute("opacity", (.55 + .45 * l.v).toFixed(3));
     });
@@ -82,7 +82,7 @@ empezar(async function (K) {
   K.botones([{ t: "No puedo mantenerlo apretado", pulsado: false, al(e, n) { auto = !auto; n.setAttribute("aria-pressed", String(auto)); if (!auto) hasta = 0; } }]);
   lleno = 0;
   await new Promise(r => { seguir = () => { if (lleno > .15) r(); }; });
-  K.decir("Se abrió en dos: una parte amplia y una parte precisa. Las cuatro luces siguen, mientras lo sostengas.");
+  K.decir("Se abrió en dos: una parte amplia y una parte precisa. Siguen las cuatro luces, ninguna al máximo, mientras lo sostengas.");
   await new Promise(r => { seguir = () => { if (lleno > 2.6) r(); }; });
   K.decir("Ahora la tecnología cambia. El equilibrio se mueve: síguelo.");
   for (let n = 0; n < 3; n++) {

@@ -73,7 +73,7 @@ empezar(async function (K) {
   K.decir("Se culpan entre sí, y aun así comparten dos pedidos.");
   await K.elegir(["¿Cuál es el otro?"]);
   A.alzan(0); F.alzan(0); await K.espera(300); A.alzan(5); F.alzan(8);
-  c.nodo.textContent = ""; c.nodo.append("Y que se les explique a su medida", K.el("small", { texto: "5 de 7 autoridades y 8 de 13 funcionarios" }));
+  c.nodo.textContent = ""; c.nodo.append("Y explicaciones hechas a la medida", K.el("small", { texto: "5 de 7 autoridades y 8 de 13 funcionarios" }));
   K.decir("Por ahí proponemos empezar: conversar en la misma mesa antes de comprar la herramienta. Es una propuesta, todavía sin probar.");
   K.listo();
 });

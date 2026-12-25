@@ -48,20 +48,20 @@ empezar(async function (K) {
   /* Tres apuestas */
   const RONDAS = [[0, 1], [1, 5], [0, 0]], FR = ["le ganó a la ruleta", "perdió contra la ruleta", "empató con la ruleta"];
   let buenas = 0;
-  K.decir("Este avatar repite los movimientos de una persona real que habla. ¿Se puede saber quién es?");
+  K.decir("En el estudio, un avatar así repetía los movimientos de una persona real que hablaba. ¿Se puede adivinar cómo es?");
   await K.elegir(["Quiero apostar"]);
   await mover(alto ? 200 : 170, alto ? 118 : 215, alto ? .8 : 1);
   const PREG = ["su género", "su estatura", "su edad"];
   for (let n = 0; n < 3; n++) {
     const [c, d] = RONDAS[n]; clip = c; capa.textContent = "";
     const rot = K.globo(alto ? 200 : 170, alto ? 240 : 432, CLIPS[c].t, "calla centro"); rot.nodo.style.color = "var(--tenue)"; rot.nodo.style.maxWidth = "95%"; rot.mover(rot.x, rot.y);
-    K.decir(`${n ? "Otro clip" : "40 personas ven este clip"}. Adivinan ${PREG[n]}. Una ruleta responde a ciegas. ¿Quién acierta más?`);
+    K.decir(`${n ? "Otro clip" : "40 personas ven este clip"}. Adivinan ${PREG[n]}. Una ruleta responde sin mirar. ¿Quién acierta más?`);
     const a = await K.elegir(["La gente", "La ruleta", "Empatan"]), q = quien(c, d);
     await grillas(c, d);
     const s = K.el("div", { class: "sello", texto: ["Gana la gente", "Gana la ruleta", "Empate"][q], estilo: { left: alto ? "50%" : "69%", top: alto ? "77%" : "53%", color: [C.oro, C.rosa, C.hielo][q] } }); K.escena.append(s);
     if (a === q) buenas++;
     const difer = Math.abs(CLIPS[c].v[d] - AZAR[d]);
-    K.decir((a === q ? "Acertaste. " : "No esta vez. ") + (q === 2 ? (difer ? "La diferencia es tan chica que puede ser suerte." : "Aciertan exactamente lo mismo.") : q ? "Mirar el avatar los confundió más que ayudarlos." : "Con la edad, los gestos sí dieron una pista."));
+    K.decir((a === q ? "Acertaste. " : "No esta vez. ") + (q === 2 ? (difer ? "La diferencia es tan chica que puede ser suerte." : "Aciertan exactamente lo mismo.") : q ? "Acertaron menos que el azar, y el estudio no explica por qué." : "Con la edad, los gestos sí dieron una pista."));
     await K.elegir([n < 2 ? "Otra apuesta" : "Ver las 18 pruebas"]);
     s.remove(); rot.quitar();
   }
@@ -82,6 +82,6 @@ empezar(async function (K) {
   clip = 2;
   K.decir(`De 18 pruebas, ${cuenta[2]} fueron empate, ${cuenta[0]} las ganó la gente y ${cuenta[1]} la ruleta.`);
   await K.elegir(["¿Entonces el avatar me esconde?"]);
-  K.decir("De otras personas, casi por completo. De un algoritmo quizás no: otros estudios reconocen a un usuario ya conocido con más de 90 % de acierto. Es otra tarea y aquí no se probó.");
+  K.decir("De otras personas, en clips de 30 segundos, casi siempre. De un algoritmo quizás no: otros estudios reconocen a un usuario ya conocido con más de 90 % de acierto. Es otra tarea y aquí no se probó.");
   K.listo();
 });

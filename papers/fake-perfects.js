@@ -35,7 +35,12 @@ empezar(async function (K) {
     if (!t) { nota = null; return; }
     nota = K.el("p", { class: "nota", texto: t }); K.escena.append(nota);
   }
-  function ordenar() { cosas.slice().sort((a, b) => a.y - b.y).forEach(c => { if (c.nodo.parentNode === svg) svg.append(c.nodo); }); }
+  // Volver a poner un dibujo en la página le quita el foco: se lo devolvemos para quien juega con teclado.
+  function ordenar() {
+    const foco = document.activeElement;
+    cosas.slice().sort((a, b) => a.y - b.y).forEach(c => { if (c.nodo.parentNode === svg) svg.append(c.nodo); });
+    if (foco && foco !== document.activeElement && svg.contains(foco)) foco.focus({ preventScroll: true });
+  }
   const poner = c => c.nodo.setAttribute("transform", `translate(${c.x} ${c.y}) rotate(${c.giro || 0}) scale(${escalaEn(c.y) * c.t * COSA(c).e})`);
   const COSA = c => COSAS[c.cual] || { e: 1 };
   function escenario(tarde) {

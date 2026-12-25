@@ -118,7 +118,7 @@ empezar(async function (K) {
   const r = n => pines[n].res;
   const FILAS = [
     ["Dónde", "3 km alrededor de una tienda", "Tu cerca", 1], ["Cuánto dura", "Del 9 de septiembre de 2016 al 31 de marzo de 2017", plazo, 1], ["A qué hora", "De 9 a 17, sin niebla ni lluvia", hora + ". " + r(0).toLowerCase().replace("se", "Con niebla se").replace(/^sale/, "Con niebla sale"), 1],
-    ["Quién paga", "Un seguro obligatorio", r(1), 0], ["Quién responde", "La empresa que lo opera", r(2).replace("A la", "La"), 0], ["Si hay un accidente", "Cualquiera detiene la prueba", r(3), 0], ["Quién anota", "La policía registra lo que pasa", r(4), 0]
+    ["Quién paga", "Un seguro obligatorio", r(1), 0], ["Quién responde", "La empresa que lo opera", r(2).replace("A la", "La"), 0], ["Si hay un accidente", "La prueba termina de inmediato", r(3), 0], ["Quién anota", "La policía registra lo que pasa", r(4), 0]
   ];
   // En el teléfono la tabla no cabe en el mapa: la escena toma el alto que la tabla necesita.
   if (alto) { svg.style.display = "none"; K.escena.style.cssText += "width:100%;aspect-ratio:auto;height:auto"; }

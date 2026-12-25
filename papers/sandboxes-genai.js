@@ -5,9 +5,9 @@ empezar(async function (K) {
   const { W, H, alto } = K.medidas([900, 500], [400, 560]);
   const PUERTAS = [
     ["Brasil", "Datos personales", "o", [3, 0, 0, 0]], ["Brasil", "Educación", "o", [6, 0, 2, 0]], ["Colombia", "Datos personales", "o", [2, 1, 0, 0]], ["Egipto", "Finanzas", "e", null],
-    ["Francia", "Datos personales", "p", [7, 3, 4, 0]], ["Hong Kong", "Finanzas", "e", [48, 0, 0, 0]], ["Israel", "Salud", "e", null], ["Kenia", "Telecomunicaciones", "e", null],
+    ["Francia", "Datos personales", "p", [7, 3, 4, 0]], ["Hong Kong", "Finanzas", "e", [48, 0, 0, 0]], ["Israel", "Salud", "e", null], ["Kenia", "Tecnologías de la información", "e", null],
     ["Noruega", "Datos personales", "o", [9, 6, 4, 0]], ["Singapur", "Datos personales", "o", [11, 4, 0, 1]], ["Corea del Sur", "Finanzas", "e", [288, 0, 0, 0]], ["España", "Ley europea de IA", "o", [11, 0, 1, 0]],
-    ["Emiratos", "Comercio", "e", [8, 0, 0, 0]], ["Reino Unido", "Finanzas", "e", [23, 0, 0, 0]], ["Reino Unido", "Salud", "o", [11, 1, 0, 0]], ["Reino Unido", "Datos personales", "o", [8, 2, 1, 2]]
+    ["Emiratos", "Finanzas", "e", [8, 0, 0, 0]], ["Reino Unido", "Finanzas", "e", [23, 0, 0, 0]], ["Reino Unido", "Salud", "o", [11, 1, 0, 0]], ["Reino Unido", "Datos personales", "o", [8, 2, 1, 2]]
   ];
   const TIPOS = [["empresa", "empresas"], ["organismo público", "organismos públicos"], ["institución académica", "instituciones académicas"], ["organización social", "organizaciones sociales"]];
   const COLOR = [K.color.tenue, K.color.azul, K.color.oro, K.color.rosa];
@@ -66,7 +66,7 @@ empezar(async function (K) {
       else {
         const n = d[3][sombrero.tipo], T = TIPOS[sombrero.tipo];
         t = n ? (n === 1 ? `Adentro hay 1 ${T[0]}.` : `Adentro hay ${n} ${T[1]}.`) : `Nadie como tú adentro.`;
-        chica = `${d[1]}. Entraron: ${lista(d)}.` + (d[0] === "Hong Kong" ? " Solo bancos autorizados." : "") + (a < 1 ? " La convocatoria habla de empresas y organismos públicos, y aun así hay academia." : "");
+        chica = `${d[1]}. Entraron: ${lista(d)}.` + (d[0] === "Hong Kong" ? " Solo bancos autorizados; las tecnológicas entran con un banco." : "") + (p.total > 24 ? " Se dibujan solo 24." : "") + (a < 1 ? " La convocatoria habla de empresas y organismos públicos, y aun así hay academia." : "");
       }
     }
     globo = K.globo(p.x, p.y + (p.y > H * .55 ? -4 : ah * .55), [t, K.el("small", { texto: chica })], p.y > H * .55 ? "" : "debajo");

@@ -69,7 +69,7 @@ empezar(async function (K) {
     const f = e => { const p = e && e.clientX ? K.punto(e) : { x: cx, y: cy }; svg.removeEventListener("click", f); r(p); };
     svg.addEventListener("click", f); K.botones([{ t: "No la encuentro", al: () => f() }]);
   });
-  const g0 = K.globo(donde.x, donde.y - 12, "¿Aquí? Ya no hay cómo saberlo."); K.decir("La mezcla une, y también borra. El barrio internacional de Seattle vivió esa tensión.");
+  const g0 = K.globo(donde.x, donde.y - 12, "¿Aquí? Ya no hay cómo saberlo."); K.decir("La mezcla une, y también puede diluir. El barrio internacional de Seattle vivió esa tensión.");
   await K.elegir(["Probar otra idea"]); g0.quitar(); const mancha = tuyo.cloneNode(); capa.textContent = "";
 
   /* 3. Poner al lado */
@@ -90,7 +90,7 @@ empezar(async function (K) {
     K.movible && yo.setAttribute("aria-label", "Persona que busca dónde sentarse");
     K.botones([{ t: "No hay lugar", al: r }]);
   });
-  yo.remove(); K.decir("Todo se ve y poco se usa. Superkilen, en Copenhague, reunió objetos de más de 60 países y abrió ese debate.");
+  yo.remove(); K.decir("Todo se ve, y puede quedar en adorno. Superkilen, en Copenhague, reunió objetos de más de 60 países, y se discute a quién representa de verdad.");
   await K.elegir(["Probar una más"]);
   const vitrina = vit.cloneNode(true); capa.textContent = "";
 
@@ -124,7 +124,7 @@ empezar(async function (K) {
 
   /* 5. Las tres juntas */
   const plaza = suelo.cloneNode(true); capa.textContent = ""; fondo.setAttribute("fill", C.hondo);
-  const e = alto ? .4 : .31, TIT = ["Fundir", "Poner al lado", "Dejar lugar"], SUB = ["Une, y borra", "Se ve, y se usa poco", "Se usa, y toma tiempo"];
+  const e = alto ? .4 : .31, TIT = ["Fundir", "Poner al lado", "Dejar lugar"], SUB = ["Une, y puede diluir", "Se ve, y puede ser adorno", "Se usa, y toma tiempo"];
   [[mancha, "#0a2a33"], [vitrina, "#0f3440"], [plaza, "#256b55"]].forEach((m, i) => {
     const w = W * e, h = H * e, x = alto ? 14 : 18 + i * (w + 13), y = alto ? 8 + i * (h * .82) : 116, id = "rec" + i, ee = alto ? e * .78 : e;
     const g = K.s("g", { transform: `translate(${x} ${y}) scale(${ee})` }, K.s("clipPath", { id }, K.s("rect", { width: W, height: H, rx: 26 })), K.s("g", { "clip-path": `url(#${id})` }, K.s("rect", { width: W, height: H, fill: m[1] }), m[0]));

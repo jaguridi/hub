@@ -12,7 +12,7 @@ empezar(async function (K) {
   for (let i = 0; i < n; i++) {
     const lado = i % 2 ? 1 : -1, d = (alto ? 78 : 130) + Math.floor(i / 2) * (alto ? 27 : 33) + azar() * 6, fila = [.1, .75, .35, 1, .55][Math.floor(i / 2) % 5], g = K.s("g"), k = .8 + fila * .35;
     g.append(K.s("path", { d: "M-19 0v-34q0-19 19-19t19 19V0Z", fill: "#061f27" }), K.s("circle", { cy: -65, r: 13, fill: "#061f27" }),
-      K.s("path", { d: `M${-lado * 19} -4v-31q0-17 ${lado * 15}-18M${-lado * 12} -60q-${lado} -8 ${lado * 6} -14`, fill: "none", stroke: "#f4b45a", "stroke-width": 2, "stroke-linecap": "round", class: "borde" }));
+      K.s("path", { d: `M${-lado * 19} -4v-31q0-17 ${lado * 15}-18M${-lado * 12} -60q${-lado} -8 ${lado * 6} -14`, fill: "none", stroke: "#f4b45a", "stroke-width": 2, "stroke-linecap": "round", class: "borde" }));
     plaza.push({ g, x: cx + lado * d, x0: cx + lado * d, y: piso + 6 + fila * 34, k, lado, f: azar() * 6 });
   }
   plaza.sort((a, b) => a.y - b.y).forEach(p => svg.append(p.g));
@@ -38,7 +38,7 @@ empezar(async function (K) {
   /* 1. Soplar */
   const CRITICAS = [
     ["«Esto es solo para expertos»", "El equipo dijo en público que cualquiera podía participar, sin importar su formación."],
-    ["«No confiamos en este gobierno»", "El equipo se reunió con los grupos más lejanos y acordó publicar los aportes."]
+    ["«No confiamos en este gobierno»", "El equipo se reunió con los grupos más lejanos y conversó cómo asegurar que cada aporte contara."]
   ];
   let soplos = 0, globos = [];
   async function soplar(lado) {
@@ -53,7 +53,7 @@ empezar(async function (K) {
     const x0 = plaza.map(p => p.x);
     K.animar(900, t => plaza.forEach((p, i) => { p.x = K.mezcla(x0[i], cx + (x0[i] - cx) * .86, t); }));
     await K.espera(500);
-    K.decir(c[1] + " La llama volvió más alta.");
+    K.decir(c[1] + " La llama sigue encendida.");
     await K.espera(500);
     puede = true; if (seguir) seguir();
   }
@@ -106,8 +106,8 @@ empezar(async function (K) {
   alta = 1.1;
   K.animar(700, t => plaza.forEach(p => { p.g.setAttribute("opacity", 1 - t * .85); }));
   K.globo(alto ? 200 : 190, alto ? 78 : 235, ["Política de ciencia", K.el("small", { texto: "79 diálogos, un equipo sobrecargado y una consultora de eventos. Los cuatro temas finales fueron los del inicio." })], "calla centro");
-  K.globo(alto ? 200 : 710, alto ? 480 : 235, ["Política de IA", K.el("small", { texto: "139 mesas, sin fondos y con críticas de frente" + (alto ? "" : " que el equipo pudo responder") + ". El gobierno siguiente la mantuvo y la actualizó." })], "calla centro");
+  K.globo(alto ? 200 : 710, alto ? 480 : 235, ["Política de IA", K.el("small", { texto: "139 mesas, con menos fondos y críticas directas" + (alto ? "" : " que el equipo pudo responder") + ". El gobierno siguiente la mantuvo y la actualizó." })], "calla centro");
   K.escena.querySelectorAll(".globo").forEach(g => { g.style.maxWidth = alto ? "92%" : "17rem"; g.style.fontSize = "1.125rem"; g.querySelector("small").style.cssText = "font-size:" + (alto ? ".875rem" : "1rem") + ";margin-top:.3rem;opacity:1"; });
-  K.decir("Mismo ministerio, mismos meses. No se sabe si las opiniones cambiaron el contenido de las políticas.");
+  K.decir("Mismo ministerio, y en parte los mismos meses. No se sabe si las opiniones cambiaron el contenido de las políticas.");
   K.listo();
 });

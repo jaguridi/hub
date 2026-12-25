@@ -63,7 +63,7 @@ empezar(async function (K) {
   });
   K.botones([]); for (const p of faltan()) asigna(p, k++ * 7);
   K.animar(400, t => iman.setAttribute("opacity", 1 - t)).then(() => iman.remove());
-  contar(37, "montones, hechos en un momento");
+  contar(37, "montones, después de varias pruebas");
   await K.espera(1500);
   svg.append(...montones.map(m => { m.nodo = K.s("rect", { x: m.x - px * .42, y: m.y - py * .46, width: px * .84, height: py * .86, rx: 8, fill: "transparent", stroke: "transparent", "stroke-width": 2 }); return m.nodo; }));
 

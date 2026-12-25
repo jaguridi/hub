@@ -54,7 +54,7 @@ empezar(async function (K) {
       casos.forEach(c => c.n.classList.remove("elegido", "bien"));
       b.forEach((z, i) => z.setAttribute("aria-pressed", String(i === n))); colgar(n); ordenar(n);
       const igual = casos.every(c => c.p[era] === c.p[n]);
-      K.decir(igual ? "Entre suplemento y yoga la fila no cambia. Prueba con uno que prometa curar." : n > 1 && era < 2 ? "La fila se dio vuelta. «Sigo igual» pasó del final al principio, porque ahora prometes un alivio." : n < 2 && era > 1 ? "Ahora pesa más lo que el chatbot reemplaza: los amigos, la consulta, la idea misma de bienestar." : "Cambia menos, pero cambia.");
+      K.decir(igual ? "Entre suplemento y yoga la fila no cambia. Prueba con uno que prometa alivio." : n > 1 && era < 2 ? "La fila se dio vuelta. «Sigo igual» pasó del final al principio, porque ahora prometes un alivio." : n < 2 && era > 1 ? "Ahora pesa más lo que el chatbot reemplaza: los amigos, la consulta, la idea misma de bienestar." : "Cambia menos, pero cambia.");
       if (!igual && giros >= 2 || vistos.size === 4) setTimeout(() => { if (alto) setTimeout(r, 3500); else if (!document.getElementById("cerrar")) { const c = K.el("button", { type: "button", class: "boton fuerte", id: "cerrar", texto: "Cerrar el local", onclick: r }); document.getElementById("controles").append(c); } }, 900);
     } })));
     K.escena.dataset.listo = "1";

@@ -19,6 +19,7 @@ window.INVENTARIO = {
       estado: "linea", url: "https://voidcaster.j-guridi-b.workers.dev/", accion: "Jugar",
       meses: { "2026-09": "COG", "2026-11": "G", "2026-12": "C" },
       historial: [
+        ["2026-12-24", "Versión 4.0. Dos historias nuevas que se abren al terminar la original, ocho subclases y mejoras que se conservan entre intentos. Sin ellas es casi imposible ganar.", "Claude Opus 5.6"],
         ["2026-12-24", "Versión 3.3. Se adapta a teléfono, tableta y computador: las cartas ya no se tapan y todos los textos se leen enteros. La revisé en 65 pantallas y 24 tamaños de ventana.", "Claude Opus 5.6"],
         ["2026-12-23", "Versión 3.2. Empieza con un prólogo de tres etapas que enseña a jugar como parte de la historia. Con ella quedó en línea todo lo hecho desde la 2.0.", "Claude Opus 5.6"],
         ["2026-12-23", "Versión 3.1, de equilibrio. Probé 20 mazos con jugadores simulados: todos pueden ganar y cada nivel de dificultad cuesta más que el anterior.", "Claude Opus 5.6"],
